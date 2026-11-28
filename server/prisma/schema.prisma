@@ -1,0 +1,337 @@
+// CaroD Kitchen — Prisma schema
+// PostgreSQL. Run `npx prisma migrate dev --name init` after editing.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum RecipeStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
+  ARCHIVED
+}
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+}
+
+// ---------------------------------------------------------------------------
+// People
+// ---------------------------------------------------------------------------
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  avatarUrl    String?
+  bio          String?
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  recipes     Recipe[]
+  favorites   Favorite[]
+  collections Collection[]
+  reviews     Review[]
+  articles    Article[]
+
+  @@index([role])
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Taxonomy
+// ---------------------------------------------------------------------------
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  imageUrl    String?
+  accent      String   @default("sage")
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  recipes Recipe[]
+
+  @@index([sortOrder])
+}
+
+model Cuisine {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  recipes Recipe[]
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  recipes RecipeTag[]
+}
+
+// ---------------------------------------------------------------------------
+// Recipes
+// ---------------------------------------------------------------------------
+
+model Recipe {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  story       String?
+
+  imageUrl String?
+  gallery  RecipeImage[]
+
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  cuisineId  String?
+  cuisine    Cuisine? @relation(fields: [cuisineId], references: [id])
+
+  prepMinutes  Int
+  cookMinutes  Int
+  totalMinutes Int
+  servings     Int        @default(2)
+  difficulty   Difficulty @default(EASY)
+
+  status      RecipeStatus @default(PENDING)
+  featured    Boolean      @default(false)
+  isBeginner  Boolean      @default(false)
+  isSeasonal  Boolean      @default(false)
+  rejectNote  String?
+  publishedAt DateTime?
+
+  ratingAvg   Float @default(0)
+  ratingCount Int   @default(0)
+  viewCount   Int   @default(0)
+  saveCount   Int   @default(0)
+
+  // Extra editorial sections
+  tips          String?
+  substitutions String?
+  storage       String?
+
+  // Nutrition per serving
+  calories Int?
+  protein  Float?
+  carbs    Float?
+  fat      Float?
+
+  dietTags String[] @default([])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ingredients     RecipeIngredient[]
+  steps           RecipeStep[]
+  reviews         Review[]
+  favorites       Favorite[]
+  collectionItems CollectionRecipe[]
+  tags            RecipeTag[]
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+  @@index([cuisineId])
+  @@index([authorId])
+  @@index([difficulty])
+  @@index([totalMinutes])
+  @@index([featured])
+}
+
+model Ingredient {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  imageUrl  String?
+  createdAt DateTime @default(now())
+
+  recipes RecipeIngredient[]
+
+  @@index([name])
+}
+
+model RecipeIngredient {
+  id           String  @id @default(cuid())
+  recipeId     String
+  recipe       Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredientId String
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+  quantity     Float?
+  unit         String?
+  note         String?
+  group        String?
+  isOptional   Boolean @default(false)
+  sortOrder    Int     @default(0)
+
+  @@unique([recipeId, ingredientId, unit])
+  @@index([ingredientId])
+  @@index([recipeId])
+}
+
+model RecipeStep {
+  id              String  @id @default(cuid())
+  recipeId        String
+  recipe          Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  position        Int
+  description     String
+  imageUrl        String?
+  durationMinutes Int?
+
+  @@unique([recipeId, position])
+  @@index([recipeId])
+}
+
+model RecipeImage {
+  id       String @id @default(cuid())
+  recipeId String
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  url      String
+  alt      String?
+  position Int    @default(0)
+
+  @@index([recipeId])
+}
+
+// ---------------------------------------------------------------------------
+// Engagement
+// ---------------------------------------------------------------------------
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipeId  String
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, recipeId])
+  @@index([recipeId])
+}
+
+model Collection {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  slug        String
+  description String?
+  coverUrl    String?
+  isPublic    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  recipes CollectionRecipe[]
+
+  @@unique([userId, slug])
+  @@index([userId])
+}
+
+model CollectionRecipe {
+  id           String     @id @default(cuid())
+  collectionId String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  recipeId     String
+  recipe       Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  position     Int        @default(0)
+  addedAt      DateTime   @default(now())
+
+  @@unique([collectionId, recipeId])
+  @@index([recipeId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  recipeId  String
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, recipeId])
+  @@index([recipeId])
+}
+
+model RecipeTag {
+  id         String @id @default(cuid())
+  recipeId   String
+  recipe     Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  tagId      String
+  tag        Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([recipeId, tagId])
+  @@index([tagId])
+}
+
+// ---------------------------------------------------------------------------
+// Editorial content
+// ---------------------------------------------------------------------------
+
+model ArticleCategory {
+  id   String @id @default(cuid())
+  name String @unique
+  slug String @unique
+
+  articles Article[]
+}
+
+model Article {
+  id         String  @id @default(cuid())
+  slug       String  @unique
+  title      String
+  excerpt    String
+  content    String
+  imageUrl   String?
+  readMinutes Int    @default(4)
+  status     ArticleStatus @default(DRAFT)
+  categoryId String
+  category   ArticleCategory @relation(fields: [categoryId], references: [id])
+  authorId   String?
+  author     User?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  publishedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

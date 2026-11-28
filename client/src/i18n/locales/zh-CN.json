@@ -1,0 +1,120 @@
+{
+  "app": {
+    "name": "Cookiva",
+    "tagline": "从您的厨房开始，探索世界美食"
+  },
+  "nav": {
+    "home": "首页",
+    "recipes": "菜谱",
+    "categories": "分类",
+    "articles": "文章",
+    "matchIngredients": "按食材查找",
+    "favorites": "收藏",
+    "submit": "提交菜谱",
+    "login": "登录",
+    "register": "注册",
+    "logout": "退出",
+    "profile": "个人资料"
+  },
+  "common": {
+    "search": "搜索",
+    "filter": "筛选",
+    "sort": "排序",
+    "viewAll": "查看全部",
+    "learnMore": "了解更多",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "close": "关闭",
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "noResults": "未找到结果",
+    "tryAgain": "重试"
+  },
+  "recipe": {
+    "title": "菜谱",
+    "description": "描述",
+    "prepTime": "准备时间",
+    "cookTime": "烹饪时间",
+    "totalTime": "总时间",
+    "servings": "份量",
+    "difficulty": "难度",
+    "easy": "简单",
+    "medium": "中等",
+    "hard": "困难",
+    "ingredients": "食材",
+    "instructions": "制作步骤",
+    "tips": "烹饪技巧",
+    "nutrition": "营养信息",
+    "reviews": "评价",
+    "rating": "评分",
+    "saveRecipe": "收藏菜谱",
+    "shareRecipe": "分享",
+    "printRecipe": "打印",
+    "cookingMode": "烹饪模式",
+    "relatedRecipes": "相关菜谱",
+    "minutes": "分钟",
+    "serves": "{{count}}人份",
+    "step": "步骤 {{number}}"
+  },
+  "ingredient": {
+    "title": "食材",
+    "quantity": "用量",
+    "unit": "单位",
+    "optional": "可选",
+    "similarIngredients": "相似食材",
+    "substitutes": "替代食材",
+    "substitutionRatio": "替代比例",
+    "flavorProfile": "风味",
+    "nutritionInfo": "营养信息",
+    "calories": "热量",
+    "protein": "蛋白质",
+    "carbs": "碳水化合物",
+    "fat": "脂肪"
+  },
+  "categories": {
+    "vietnamese": "越南菜",
+    "korean": "韩国菜",
+    "japanese": "日本菜",
+    "chinese": "中国菜",
+    "western": "西餐",
+    "desserts": "甜点",
+    "drinks": "饮品",
+    "healthy": "健康菜",
+    "vegetarian": "素食",
+    "quickMeals": "快手菜"
+  },
+  "theme": {
+    "light": "浅色模式",
+    "dark": "深色模式",
+    "system": "跟随系统"
+  },
+  "auth": {
+    "email": "邮箱",
+    "password": "密码",
+    "name": "姓名",
+    "loginTitle": "登录 Cookiva",
+    "registerTitle": "创建账户",
+    "loginButton": "登录",
+    "registerButton": "注册",
+    "forgotPassword": "忘记密码？",
+    "noAccount": "还没有账户？",
+    "hasAccount": "已有账户？",
+    "loginError": "邮箱或密码错误",
+    "registerError": "注册失败"
+  },
+  "favorites": {
+    "title": "我的收藏",
+    "empty": "您还没有收藏任何菜谱",
+    "browseRecipes": "浏览菜谱"
+  },
+  "footer": {
+    "about": "关于 Cookiva",
+    "contact": "联系我们",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "copyright": "© 2024 Cookiva. 保留所有权利。"
+  }
+}

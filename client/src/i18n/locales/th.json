@@ -1,0 +1,120 @@
+{
+  "app": {
+    "name": "Cookiva",
+    "tagline": "ค้นพบโลกแห่งอาหาร เริ่มต้นจากครัวของคุณ"
+  },
+  "nav": {
+    "home": "หน้าแรก",
+    "recipes": "สูตรอาหาร",
+    "categories": "หมวดหมู่",
+    "articles": "บทความ",
+    "matchIngredients": "ค้นหาจากวัตถุดิบ",
+    "favorites": "รายการโปรด",
+    "submit": "ส่งสูตรอาหาร",
+    "login": "เข้าสู่ระบบ",
+    "register": "สมัครสมาชิก",
+    "logout": "ออกจากระบบ",
+    "profile": "โปรไฟล์"
+  },
+  "common": {
+    "search": "ค้นหา",
+    "filter": "กรอง",
+    "sort": "เรียงลำดับ",
+    "viewAll": "ดูทั้งหมด",
+    "learnMore": "เรียนรู้เพิ่มเติม",
+    "save": "บันทึก",
+    "cancel": "ยกเลิก",
+    "delete": "ลบ",
+    "edit": "แก้ไข",
+    "close": "ปิด",
+    "loading": "กำลังโหลด...",
+    "error": "ข้อผิดพลาด",
+    "success": "สำเร็จ",
+    "noResults": "ไม่พบผลลัพธ์",
+    "tryAgain": "ลองอีกครั้ง"
+  },
+  "recipe": {
+    "title": "สูตรอาหาร",
+    "description": "รายละเอียด",
+    "prepTime": "เวลาเตรียม",
+    "cookTime": "เวลาปรุง",
+    "totalTime": "เวลารวม",
+    "servings": "จำนวนที่ได้",
+    "difficulty": "ระดับความยาก",
+    "easy": "ง่าย",
+    "medium": "ปานกลาง",
+    "hard": "ยาก",
+    "ingredients": "วัตถุดิบ",
+    "instructions": "วิธีทำ",
+    "tips": "เคล็ดลับการทำอาหาร",
+    "nutrition": "ข้อมูลโภชนาการ",
+    "reviews": "รีวิว",
+    "rating": "คะแนน",
+    "saveRecipe": "บันทึกสูตร",
+    "shareRecipe": "แชร์",
+    "printRecipe": "พิมพ์",
+    "cookingMode": "โหมดทำอาหาร",
+    "relatedRecipes": "สูตรที่เกี่ยวข้อง",
+    "minutes": "นาที",
+    "serves": "สำหรับ {{count}} คน",
+    "step": "ขั้นตอน {{number}}"
+  },
+  "ingredient": {
+    "title": "วัตถุดิบ",
+    "quantity": "ปริมาณ",
+    "unit": "หน่วย",
+    "optional": "ตามชอบ",
+    "similarIngredients": "วัตถุดิบที่คล้ายกัน",
+    "substitutes": "วัตถุดิบทดแทน",
+    "substitutionRatio": "อัตราส่วนทดแทน",
+    "flavorProfile": "รสชาติ",
+    "nutritionInfo": "ข้อมูลโภชนาการ",
+    "calories": "แคลอรี",
+    "protein": "โปรตีน",
+    "carbs": "คาร์โบไฮเดรต",
+    "fat": "ไขมัน"
+  },
+  "categories": {
+    "vietnamese": "อาหารเวียดนาม",
+    "korean": "อาหารเกาหลี",
+    "japanese": "อาหารญี่ปุ่น",
+    "chinese": "อาหารจีน",
+    "western": "อาหารตะวันตก",
+    "desserts": "ของหวาน",
+    "drinks": "เครื่องดื่ม",
+    "healthy": "อาหารเพื่อสุขภาพ",
+    "vegetarian": "อาหารมังสวิรัติ",
+    "quickMeals": "อาหารทำง่าย"
+  },
+  "theme": {
+    "light": "โหมดสว่าง",
+    "dark": "โหมดมืด",
+    "system": "ตามระบบ"
+  },
+  "auth": {
+    "email": "อีเมล",
+    "password": "รหัสผ่าน",
+    "name": "ชื่อ",
+    "loginTitle": "เข้าสู่ระบบ Cookiva",
+    "registerTitle": "สร้างบัญชี",
+    "loginButton": "เข้าสู่ระบบ",
+    "registerButton": "สมัครสมาชิก",
+    "forgotPassword": "ลืมรหัสผ่าน?",
+    "noAccount": "ยังไม่มีบัญชี?",
+    "hasAccount": "มีบัญชีอยู่แล้ว?",
+    "loginError": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+    "registerError": "การสมัครสมาชิกล้มเหลว"
+  },
+  "favorites": {
+    "title": "รายการโปรดของฉัน",
+    "empty": "คุณยังไม่มีสูตรที่บันทึกไว้",
+    "browseRecipes": "เรียกดูสูตรอาหาร"
+  },
+  "footer": {
+    "about": "เกี่ยวกับ Cookiva",
+    "contact": "ติดต่อเรา",
+    "privacy": "นโยบายความเป็นส่วนตัว",
+    "terms": "ข้อกำหนดการใช้งาน",
+    "copyright": "© 2024 Cookiva สงวนลิขสิทธิ์"
+  }
+}

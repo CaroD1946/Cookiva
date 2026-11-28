@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: carod-kitchen-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: carod
+      POSTGRES_PASSWORD: carod
+      POSTGRES_DB: carod_kitchen
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carod -d carod_kitchen"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

@@ -1,0 +1,120 @@
+{
+  "app": {
+    "name": "Cookiva",
+    "tagline": "Découvrez le monde de la cuisine, à partir de votre cuisine"
+  },
+  "nav": {
+    "home": "Accueil",
+    "recipes": "Recettes",
+    "categories": "Catégories",
+    "articles": "Articles",
+    "matchIngredients": "Trouver par ingrédients",
+    "favorites": "Favoris",
+    "submit": "Soumettre une recette",
+    "login": "Connexion",
+    "register": "S'inscrire",
+    "logout": "Déconnexion",
+    "profile": "Profil"
+  },
+  "common": {
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "sort": "Trier",
+    "viewAll": "Tout voir",
+    "learnMore": "En savoir plus",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "noResults": "Aucun résultat trouvé",
+    "tryAgain": "Réessayer"
+  },
+  "recipe": {
+    "title": "Recette",
+    "description": "Description",
+    "prepTime": "Temps de préparation",
+    "cookTime": "Temps de cuisson",
+    "totalTime": "Temps total",
+    "servings": "Portions",
+    "difficulty": "Difficulté",
+    "easy": "Facile",
+    "medium": "Moyen",
+    "hard": "Difficile",
+    "ingredients": "Ingrédients",
+    "instructions": "Instructions",
+    "tips": "Astuces de cuisine",
+    "nutrition": "Informations nutritionnelles",
+    "reviews": "Avis",
+    "rating": "Note",
+    "saveRecipe": "Enregistrer la recette",
+    "shareRecipe": "Partager",
+    "printRecipe": "Imprimer",
+    "cookingMode": "Mode cuisine",
+    "relatedRecipes": "Recettes similaires",
+    "minutes": "minutes",
+    "serves": "Pour {{count}} personnes",
+    "step": "Étape {{number}}"
+  },
+  "ingredient": {
+    "title": "Ingrédient",
+    "quantity": "Quantité",
+    "unit": "Unité",
+    "optional": "Facultatif",
+    "similarIngredients": "Ingrédients similaires",
+    "substitutes": "Substituts",
+    "substitutionRatio": "Ratio de substitution",
+    "flavorProfile": "Profil de saveur",
+    "nutritionInfo": "Informations nutritionnelles",
+    "calories": "Calories",
+    "protein": "Protéines",
+    "carbs": "Glucides",
+    "fat": "Lipides"
+  },
+  "categories": {
+    "vietnamese": "Vietnamienne",
+    "korean": "Coréenne",
+    "japanese": "Japonaise",
+    "chinese": "Chinoise",
+    "western": "Occidentale",
+    "desserts": "Desserts",
+    "drinks": "Boissons",
+    "healthy": "Sain",
+    "vegetarian": "Végétarien",
+    "quickMeals": "Repas rapides"
+  },
+  "theme": {
+    "light": "Mode clair",
+    "dark": "Mode sombre",
+    "system": "Système"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Mot de passe",
+    "name": "Nom",
+    "loginTitle": "Connexion à Cookiva",
+    "registerTitle": "Créer un compte",
+    "loginButton": "Se connecter",
+    "registerButton": "S'inscrire",
+    "forgotPassword": "Mot de passe oublié?",
+    "noAccount": "Pas encore de compte?",
+    "hasAccount": "Vous avez déjà un compte?",
+    "loginError": "Email ou mot de passe invalide",
+    "registerError": "Échec de l'inscription"
+  },
+  "favorites": {
+    "title": "Mes favoris",
+    "empty": "Vous n'avez pas encore enregistré de recettes",
+    "browseRecipes": "Parcourir les recettes"
+  },
+  "footer": {
+    "about": "À propos de Cookiva",
+    "contact": "Contact",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "copyright": "© 2024 Cookiva. Tous droits réservés."
+  }
+}

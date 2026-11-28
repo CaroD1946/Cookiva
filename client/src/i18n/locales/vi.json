@@ -1,0 +1,120 @@
+{
+  "app": {
+    "name": "Cookiva",
+    "tagline": "Khám phá thế giới ẩm thực, bắt đầu từ căn bếp của bạn"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "recipes": "Công thức",
+    "categories": "Danh mục",
+    "articles": "Bài viết",
+    "matchIngredients": "Tìm theo nguyên liệu",
+    "favorites": "Yêu thích",
+    "submit": "Đăng công thức",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "logout": "Đăng xuất",
+    "profile": "Hồ sơ"
+  },
+  "common": {
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "sort": "Sắp xếp",
+    "viewAll": "Xem tất cả",
+    "learnMore": "Tìm hiểu thêm",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "close": "Đóng",
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "noResults": "Không tìm thấy kết quả",
+    "tryAgain": "Thử lại"
+  },
+  "recipe": {
+    "title": "Công thức",
+    "description": "Mô tả",
+    "prepTime": "Thời gian chuẩn bị",
+    "cookTime": "Thời gian nấu",
+    "totalTime": "Tổng thời gian",
+    "servings": "Khẩu phần",
+    "difficulty": "Độ khó",
+    "easy": "Dễ",
+    "medium": "Trung bình",
+    "hard": "Khó",
+    "ingredients": "Nguyên liệu",
+    "instructions": "Cách làm",
+    "tips": "Mẹo nấu ăn",
+    "nutrition": "Thông tin dinh dưỡng",
+    "reviews": "Đánh giá",
+    "rating": "Xếp hạng",
+    "saveRecipe": "Lưu công thức",
+    "shareRecipe": "Chia sẻ",
+    "printRecipe": "In công thức",
+    "cookingMode": "Chế độ nấu ăn",
+    "relatedRecipes": "Công thức liên quan",
+    "minutes": "phút",
+    "serves": "Cho {{count}} người",
+    "step": "Bước {{number}}"
+  },
+  "ingredient": {
+    "title": "Nguyên liệu",
+    "quantity": "Khối lượng",
+    "unit": "Đơn vị",
+    "optional": "Tùy chọn",
+    "similarIngredients": "Nguyên liệu tương tự",
+    "substitutes": "Nguyên liệu thay thế",
+    "substitutionRatio": "Tỷ lệ thay thế",
+    "flavorProfile": "Hương vị",
+    "nutritionInfo": "Thông tin dinh dưỡng",
+    "calories": "Calo",
+    "protein": "Protein",
+    "carbs": "Carbohydrate",
+    "fat": "Chất béo"
+  },
+  "categories": {
+    "vietnamese": "Món Việt",
+    "korean": "Món Hàn",
+    "japanese": "Món Nhật",
+    "chinese": "Món Trung",
+    "western": "Món Tây",
+    "desserts": "Món tráng miệng",
+    "drinks": "Đồ uống",
+    "healthy": "Món healthy",
+    "vegetarian": "Món chay",
+    "quickMeals": "Món nhanh"
+  },
+  "theme": {
+    "light": "Chế độ sáng",
+    "dark": "Chế độ tối",
+    "system": "Theo hệ thống"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Mật khẩu",
+    "name": "Tên",
+    "loginTitle": "Đăng nhập Cookiva",
+    "registerTitle": "Tạo tài khoản",
+    "loginButton": "Đăng nhập",
+    "registerButton": "Đăng ký",
+    "forgotPassword": "Quên mật khẩu?",
+    "noAccount": "Chưa có tài khoản?",
+    "hasAccount": "Đã có tài khoản?",
+    "loginError": "Email hoặc mật khẩu không đúng",
+    "registerError": "Đăng ký thất bại"
+  },
+  "favorites": {
+    "title": "Yêu thích của tôi",
+    "empty": "Bạn chưa lưu công thức nào",
+    "browseRecipes": "Khám phá công thức"
+  },
+  "footer": {
+    "about": "Về Cookiva",
+    "contact": "Liên hệ",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản dịch vụ",
+    "copyright": "© 2024 Cookiva. Bảo lưu mọi quyền."
+  }
+}

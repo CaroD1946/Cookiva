@@ -1,0 +1,120 @@
+{
+  "app": {
+    "name": "Cookiva",
+    "tagline": "あなたのキッチンから始まる、世界の料理の発見"
+  },
+  "nav": {
+    "home": "ホーム",
+    "recipes": "レシピ",
+    "categories": "カテゴリー",
+    "articles": "記事",
+    "matchIngredients": "材料から検索",
+    "favorites": "お気に入り",
+    "submit": "レシピ投稿",
+    "login": "ログイン",
+    "register": "登録",
+    "logout": "ログアウト",
+    "profile": "プロフィール"
+  },
+  "common": {
+    "search": "検索",
+    "filter": "フィルター",
+    "sort": "並べ替え",
+    "viewAll": "すべて表示",
+    "learnMore": "詳細を見る",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "close": "閉じる",
+    "loading": "読み込み中...",
+    "error": "エラー",
+    "success": "成功",
+    "noResults": "結果が見つかりません",
+    "tryAgain": "再試行"
+  },
+  "recipe": {
+    "title": "レシピ",
+    "description": "説明",
+    "prepTime": "準備時間",
+    "cookTime": "調理時間",
+    "totalTime": "合計時間",
+    "servings": "人分",
+    "difficulty": "難易度",
+    "easy": "簡単",
+    "medium": "普通",
+    "hard": "難しい",
+    "ingredients": "材料",
+    "instructions": "作り方",
+    "tips": "料理のコツ",
+    "nutrition": "栄養情報",
+    "reviews": "レビュー",
+    "rating": "評価",
+    "saveRecipe": "レシピを保存",
+    "shareRecipe": "共有",
+    "printRecipe": "印刷",
+    "cookingMode": "調理モード",
+    "relatedRecipes": "関連レシピ",
+    "minutes": "分",
+    "serves": "{{count}}人分",
+    "step": "ステップ {{number}}"
+  },
+  "ingredient": {
+    "title": "材料",
+    "quantity": "分量",
+    "unit": "単位",
+    "optional": "お好みで",
+    "similarIngredients": "類似の材料",
+    "substitutes": "代替材料",
+    "substitutionRatio": "代替比率",
+    "flavorProfile": "風味",
+    "nutritionInfo": "栄養情報",
+    "calories": "カロリー",
+    "protein": "タンパク質",
+    "carbs": "炭水化物",
+    "fat": "脂質"
+  },
+  "categories": {
+    "vietnamese": "ベトナム料理",
+    "korean": "韓国料理",
+    "japanese": "日本料理",
+    "chinese": "中華料理",
+    "western": "西洋料理",
+    "desserts": "デザート",
+    "drinks": "ドリンク",
+    "healthy": "ヘルシー",
+    "vegetarian": "ベジタリアン",
+    "quickMeals": "時短料理"
+  },
+  "theme": {
+    "light": "ライトモード",
+    "dark": "ダークモード",
+    "system": "システム設定"
+  },
+  "auth": {
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "name": "名前",
+    "loginTitle": "Cookivaにログイン",
+    "registerTitle": "アカウント作成",
+    "loginButton": "ログイン",
+    "registerButton": "登録",
+    "forgotPassword": "パスワードを忘れた場合",
+    "noAccount": "アカウントをお持ちでない方",
+    "hasAccount": "既にアカウントをお持ちの方",
+    "loginError": "メールアドレスまたはパスワードが正しくありません",
+    "registerError": "登録に失敗しました"
+  },
+  "favorites": {
+    "title": "お気に入り",
+    "empty": "保存されたレシピはまだありません",
+    "browseRecipes": "レシピを探す"
+  },
+  "footer": {
+    "about": "Cookivaについて",
+    "contact": "お問い合わせ",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "copyright": "© 2024 Cookiva. All rights reserved."
+  }
+}
