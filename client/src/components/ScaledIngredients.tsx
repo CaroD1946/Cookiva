@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Minus, Plus, Check, ShoppingBag } from 'lucide-react';
+import { Minus, Plus, Check, ShoppingBag, Scale } from 'lucide-react';
 import { Ingredient } from '@/lib/data';
 import { SHOPPING_KEY, readJson, writeJson } from '@/lib/storage';
 import { useT } from '@/lib/i18n';
+import { useUnitSystem } from '@/contexts/UnitContext';
+import { formatIngredientQuantity, type UnitSystem } from '@/lib/units';
 
 export function ScaledIngredients({
   ingredients,
@@ -13,10 +15,13 @@ export function ScaledIngredients({
   base: number;
   recipeName?: string;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const { unitSystem, setUnitSystem } = useUnitSystem();
   const [servings, setServings] = useState(base);
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [addedPrompt, setAddedPrompt] = useState(false);
+
+  const scale = servings / base;
 
   function toggleCheck(name: string) {
     setCheckedItems((prev) => ({
@@ -25,31 +30,32 @@ export function ScaledIngredients({
     }));
   }
 
-  function formatAmount(amount: number): string {
-    const scaled = (amount * servings) / base;
-    if (Math.abs(scaled - Math.round(scaled)) < 0.05) {
-      return String(Math.round(scaled));
-    }
-    return Number(scaled.toFixed(1)).toString();
-  }
-
   function addCheckedToShoppingList() {
     type ShoppingItem = { id: string; name: string; group: string; done: boolean };
     const current = readJson<ShoppingItem[]>(SHOPPING_KEY, []);
 
-    // Add unchecked items (items the user doesn't have)
+    // Add unchecked items (items the user doesn't have) in the selected unit system
     const needed = ingredients.filter((ing) => !checkedItems[ing.name]);
-    const itemsToAdd: ShoppingItem[] = (needed.length ? needed : ingredients).map((ing) => ({
-      id: crypto.randomUUID(),
-      name: `${formatAmount(ing.amount)} ${ing.unit} ${ing.name}`,
-      group: recipeName || t('recipe.ingredients'),
-      done: false,
-    }));
+    const itemsToAdd: ShoppingItem[] = (needed.length ? needed : ingredients).map((ing) => {
+      const qty = formatIngredientQuantity(ing.amount, ing.unit, scale, unitSystem, locale);
+      return {
+        id: crypto.randomUUID(),
+        name: `${qty.formattedAmount} ${qty.unit} ${ing.name}`.trim(),
+        group: recipeName || t('recipe.ingredients'),
+        done: false,
+      };
+    });
 
     writeJson(SHOPPING_KEY, [...current, ...itemsToAdd]);
     setAddedPrompt(true);
     setTimeout(() => setAddedPrompt(false), 2400);
   }
+
+  const unitOptions: Array<{ value: UnitSystem; label: string }> = [
+    { value: 'original', label: t('recipe.units.shortOriginal') },
+    { value: 'metric', label: t('recipe.units.shortMetric') },
+    { value: 'imperial', label: t('recipe.units.shortImperial') },
+  ];
 
   const servingsLabel =
     servings === 1
@@ -119,10 +125,68 @@ export function ScaledIngredients({
         </div>
       </div>
 
+      {/* Global Measurement System Selector */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 8,
+          marginBottom: 14,
+          padding: '8px 12px',
+          backgroundColor: 'var(--paper-soft)',
+          borderRadius: 'var(--radius)',
+          border: '1px solid var(--line-light)',
+        }}
+      >
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            fontSize: 12,
+            fontWeight: 700,
+            color: 'var(--muted)',
+            textTransform: 'uppercase',
+            letterSpacing: '0.04em',
+          }}
+        >
+          <Scale size={14} style={{ color: 'var(--accent)' }} />
+          <span>{t('recipe.units.label')}</span>
+        </span>
+        <div
+          role="group"
+          aria-label={t('recipe.units.label')}
+          style={{ display: 'inline-flex', gap: 4, flexWrap: 'wrap' }}
+        >
+          {unitOptions.map((opt) => {
+            const active = unitSystem === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setUnitSystem(opt.value)}
+                className={`chip ${active ? 'active' : ''}`}
+                style={{
+                  minHeight: 28,
+                  padding: '0 10px',
+                  fontSize: 12,
+                  fontWeight: active ? 700 : 500,
+                }}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Ingredient checklist */}
       <ul className="ingredient-list" style={{ marginTop: 8 }}>
         {ingredients.map((ing) => {
           const isChecked = !!checkedItems[ing.name];
+          const qty = formatIngredientQuantity(ing.amount, ing.unit, scale, unitSystem, locale);
           return (
             <li
               key={ing.name}
@@ -177,7 +241,7 @@ export function ScaledIngredients({
                   fontSize: 13,
                 }}
               >
-                {formatAmount(ing.amount)} {ing.unit}
+                {qty.formattedAmount} {qty.unit}
               </span>
             </li>
           );

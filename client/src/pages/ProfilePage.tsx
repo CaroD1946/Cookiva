@@ -15,6 +15,8 @@ import { FAVORITES_KEY, SHOPPING_KEY, PREFERENCES_KEY, readJson, writeJson } fro
 import { recipes } from '@/lib/data';
 import { useT } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
+import { useUnitSystem } from '@/contexts/UnitContext';
+import type { UnitSystem } from '@/lib/units';
 
 type Preferences = {
   metric: boolean;
@@ -27,6 +29,7 @@ export default function Profile() {
   const { t, getCuisineLabel } = useT();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const { unitSystem, setUnitSystem } = useUnitSystem();
   const [loggingOut, setLoggingOut] = useState(false);
   const [favoriteCount, setFavoriteCount] = useState(0);
   const [shoppingCount, setShoppingCount] = useState(0);
@@ -363,30 +366,33 @@ export default function Profile() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <label
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                  }}
-                >
-                  <div>
-                    <strong style={{ display: 'block', fontSize: 14 }}>
-                      {t('profile.prefMetricTitle')}
-                    </strong>
-                    <span className="muted" style={{ fontSize: 12 }}>
-                      {t('profile.prefMetricDesc')}
-                    </span>
+                <div style={{ paddingBottom: 12, borderBottom: '1px solid var(--line-light)' }}>
+                  <strong style={{ display: 'block', fontSize: 14, marginBottom: 2 }}>
+                    {t('recipe.units.label')}
+                  </strong>
+                  <span className="muted" style={{ display: 'block', fontSize: 12, marginBottom: 10 }}>
+                    {t('profile.prefMetricDesc')}
+                  </span>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {(
+                      [
+                        { value: 'original', label: t('recipe.units.original') },
+                        { value: 'metric', label: t('recipe.units.metric') },
+                        { value: 'imperial', label: t('recipe.units.imperial') },
+                      ] as Array<{ value: UnitSystem; label: string }>
+                    ).map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setUnitSystem(opt.value)}
+                        className={`chip ${unitSystem === opt.value ? 'active' : ''}`}
+                        style={{ minHeight: 32, padding: '0 12px', fontSize: 12 }}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
                   </div>
-                  <input
-                    type="checkbox"
-                    checked={prefs.metric}
-                    onChange={() => togglePref('metric')}
-                    style={{ width: 18, height: 18, accentColor: 'var(--accent)' }}
-                  />
-                </label>
+                </div>
 
                 <label
                   style={{

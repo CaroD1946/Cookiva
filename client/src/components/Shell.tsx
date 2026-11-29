@@ -15,11 +15,14 @@ import {
   LogIn,
   UserPlus,
   Shield,
+  Scale,
 } from 'lucide-react';
 import { FAVORITES_KEY, readJson } from '@/lib/storage';
 import { recipes, getLocalizedRecipe } from '@/lib/data';
 import { useT } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
+import { useUnitSystem } from '@/contexts/UnitContext';
+import type { UnitSystem } from '@/lib/units';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -33,6 +36,7 @@ export function Navbar() {
   const [searchParams] = useSearchParams();
   const { t, locale, getCuisineLabel } = useT();
   const { user, logout } = useAuth();
+  const { unitSystem, setUnitSystem } = useUnitSystem();
   const [favoriteCount, setFavoriteCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [searchFocused, setSearchFocused] = useState(false);
@@ -516,6 +520,51 @@ export function Navbar() {
                     </Link>
                   </>
                 )}
+
+                {/* Measurement Unit Selector */}
+                <div
+                  style={{
+                    borderTop: '1px solid var(--line-light)',
+                    marginTop: 6,
+                    padding: '10px 8px 4px',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      fontSize: 11,
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      color: 'var(--muted)',
+                      marginBottom: 8,
+                    }}
+                  >
+                    <Scale size={12} style={{ color: 'var(--accent)' }} />
+                    <span>{t('recipe.units.label')}</span>
+                  </div>
+                  <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                    {(
+                      [
+                        { value: 'original', label: t('recipe.units.shortOriginal') },
+                        { value: 'metric', label: t('recipe.units.shortMetric') },
+                        { value: 'imperial', label: t('recipe.units.shortImperial') },
+                      ] as Array<{ value: UnitSystem; label: string }>
+                    ).map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setUnitSystem(opt.value)}
+                        className={`chip ${unitSystem === opt.value ? 'active' : ''}`}
+                        style={{ minHeight: 26, padding: '0 8px', fontSize: 11 }}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
           </div>

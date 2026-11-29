@@ -228,6 +228,15 @@ export const vi: typeof en = {
     sentToList: 'Đã gửi nguyên liệu vào danh sách!',
     needed: 'cần mua',
     minutes: 'phút',
+    units: {
+      label: 'Định lượng',
+      original: 'Nguyên bản',
+      metric: 'Hệ Mét (kg / g / ml)',
+      imperial: 'Anh – Mỹ (lb / oz / cup)',
+      shortOriginal: 'Gốc',
+      shortMetric: 'kg / g / ml',
+      shortImperial: 'lb / oz / cup',
+    },
     filter: {
       all: 'Tất cả',
       main: 'Món chính',

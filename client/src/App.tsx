@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './lib/auth';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { UnitProvider } from './contexts/UnitContext';
 import { I18nProvider } from './lib/i18n';
 import { Navbar, Footer, TabBar } from './components/Shell';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -26,7 +27,8 @@ function App() {
   return (
     <ThemeProvider>
       <I18nProvider>
-        <Router>
+        <UnitProvider>
+          <Router>
           <AuthProvider>
             <Navbar />
             <Routes>
@@ -59,6 +61,7 @@ function App() {
             <TabBar />
           </AuthProvider>
         </Router>
+        </UnitProvider>
       </I18nProvider>
     </ThemeProvider>
   );

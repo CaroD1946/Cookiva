@@ -226,6 +226,15 @@ export const en = {
     sentToList: 'Ingredients Added to Shopping List!',
     needed: 'needed',
     minutes: 'minutes',
+    units: {
+      label: 'Units',
+      original: 'Original',
+      metric: 'Metric (kg / g / ml)',
+      imperial: 'US / UK (lb / oz / cup)',
+      shortOriginal: 'Original',
+      shortMetric: 'kg / g / ml',
+      shortImperial: 'lb / oz / cup',
+    },
     filter: {
       all: 'All',
       main: 'Main',
