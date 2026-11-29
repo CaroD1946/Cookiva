@@ -10,6 +10,8 @@ import RecipesPage from './pages/RecipesPage';
 import RecipeDetailPage from './pages/RecipeDetailPage';
 import CookingPage from './pages/CookingPage';
 import CategoriesPage from './pages/CategoriesPage';
+import IngredientsPage from './pages/IngredientsPage';
+import IngredientDetailPage from './pages/IngredientDetailPage';
 import AiChefPage from './pages/AiChefPage';
 import ShoppingListPage from './pages/ShoppingListPage';
 import FavoritesPage from './pages/FavoritesPage';
@@ -38,6 +40,8 @@ function App() {
               <Route path="/cooking/:slug" element={<CookingPage />} />
               <Route path="/categories" element={<CategoriesPage />} />
               <Route path="/categories/:slug" element={<CategoryPage />} />
+              <Route path="/ingredients" element={<IngredientsPage />} />
+              <Route path="/ingredients/:slug" element={<IngredientDetailPage />} />
               <Route path="/ai-chef" element={<AiChefPage />} />
               <Route path="/shopping-list" element={<ShoppingListPage />} />
               <Route path="/favorites" element={<FavoritesPage />} />

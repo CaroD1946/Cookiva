@@ -16,6 +16,9 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/three')) return 'vendor-three';
           if (id.includes('node_modules/react')) return 'vendor-react';
+          if (id.includes('ingredientsCatalog.json')) {
+            return 'ingredients-catalog';
+          }
           if (id.includes('catalogRecipes.json') || id.includes('worldRecipes.ts')) {
             return 'recipes-catalog';
           }

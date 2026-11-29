@@ -143,6 +143,12 @@ export function Navbar() {
             {t('nav.categories')}
           </Link>
           <Link
+            to="/ingredients"
+            aria-current={isActive(pathname, '/ingredients') ? 'page' : undefined}
+          >
+            {t('nav.ingredients')}
+          </Link>
+          <Link
             to="/ai-chef"
             aria-current={isActive(pathname, '/ai-chef') ? 'page' : undefined}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
@@ -683,6 +689,9 @@ export function Footer() {
               </Link>
               <Link to="/categories" style={{ transition: 'color var(--t)' }}>
                 {t('nav.categories')}
+              </Link>
+              <Link to="/ingredients" style={{ transition: 'color var(--t)' }}>
+                {t('nav.ingredients')}
               </Link>
               <Link to="/ai-chef" style={{ transition: 'color var(--t)' }}>
                 {t('footer.aiKitchenChef')}
