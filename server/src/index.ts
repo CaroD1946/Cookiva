@@ -1,9 +1,11 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
-import express from 'express';
+import express, { Router } from 'express';
 import { env } from './env';
 import { prisma } from './db';
 import { apiLimiter } from './middleware/rateLimit';
@@ -20,8 +22,16 @@ import aiRoutes from './routes/ai';
 
 const app = express();
 
-// Security & compression
-app.use(helmet());
+// Trust Render / reverse-proxy headers for rate-limiting & secure cookies
+app.set('trust proxy', 1);
+
+// Security & compression (CSP relaxed so external dish photos, Google Fonts, and WebGL work cleanly)
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: false,
+  }),
+);
 app.use(cors({ origin: env.CLIENT_ORIGIN, credentials: true }));
 
 // Logging
@@ -38,20 +48,47 @@ app.use(apiLimiter);
 // Global middleware: session attachment
 app.use(attachUser);
 
-// Routes
-app.use('/auth', authRoutes);
-app.use('/recipes', recipeRoutes);
-app.use('/users', userRoutes);
-app.use('/admin', adminRoutes);
-app.use('/articles', articleRoutes);
-app.use('/categories', categoryRoutes);
-app.use('/newsletter', newsletterRoutes);
-app.use('/ai', aiRoutes);
-
-// Health check
-app.get('/health', (req, res) => {
+// Shared API router
+const apiRouter = Router();
+apiRouter.use('/auth', authRoutes);
+apiRouter.use('/recipes', recipeRoutes);
+apiRouter.use('/users', userRoutes);
+apiRouter.use('/admin', adminRoutes);
+apiRouter.use('/articles', articleRoutes);
+apiRouter.use('/categories', categoryRoutes);
+apiRouter.use('/newsletter', newsletterRoutes);
+apiRouter.use('/ai', aiRoutes);
+apiRouter.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// Mount under /api for production single-service hosting
+app.use('/api', apiRouter);
+
+// Locate built Vite frontend (works under both `tsx src/index.ts` and `node dist/src/index.js`)
+const clientDist = [
+  path.resolve(__dirname, '../../client/dist'),
+  path.resolve(__dirname, '../../../client/dist'),
+].find((p) => fs.existsSync(path.join(p, 'index.html')));
+
+if (clientDist) {
+  app.use(express.static(clientDist));
+
+  // Serve SPA HTML on direct browser page navigations (e.g. /, /recipes, /ai-chef)
+  app.get('*', (req, res, next) => {
+    if (
+      req.path.startsWith('/api') ||
+      req.path === '/health' ||
+      !(req.headers.accept || '').includes('text/html')
+    ) {
+      return next();
+    }
+    return res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
+
+// Keep root-mounted routes as well for local Vite proxy (which strips /api)
+app.use('/', apiRouter);
 
 // 404 & error
 app.use(notFound);
