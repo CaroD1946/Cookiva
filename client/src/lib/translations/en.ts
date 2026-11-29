@@ -350,6 +350,12 @@ export const en = {
       'Beef bones, rice noodles, onion, ginger',
     ],
     defaultIngredients: 'eggs, tomato, chicken, cheese',
+    memberOnlyEyebrow: 'Members Only',
+    memberOnlyTitle: 'AI Chef requires a Cookiva account',
+    memberOnlyDesc:
+      'Create a free account or sign in to unlock personalized Gemini AI recipe generation tailored to your pantry.',
+    memberOnlyRegisterBtn: 'Create Free Account',
+    memberOnlyLoginBtn: 'Log In',
   },
 
   shopping: {

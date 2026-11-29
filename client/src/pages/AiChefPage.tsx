@@ -10,14 +10,20 @@ import {
   CheckCircle2,
   AlertCircle,
   Plus,
+  Lock,
+  LogIn,
+  UserPlus,
 } from 'lucide-react';
 import { cuisines } from '@/lib/data';
 import { generateRecipeIdeas, ScoredRecipe } from '@/lib/services/ai';
 import { CustomSelect } from '@/components/CustomSelect';
 import { useT } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth';
+import { ApiError } from '@/lib/api';
 
 export default function AIChef() {
   const { t, locale, getCategoryLabel, getCuisineLabel, getDifficultyLabel } = useT();
+  const { user, loading: authLoading } = useAuth();
 
   const quickPrompts =
     locale === 'vi'
@@ -51,6 +57,7 @@ export default function AIChef() {
   const [hasGenerated, setHasGenerated] = useState(false);
   const [modelUsed, setModelUsed] = useState<string | null>(null);
   const [aiSource, setAiSource] = useState<'gemini' | 'local-fallback' | null>(null);
+  const [authError, setAuthError] = useState('');
 
   const loadingMessages =
     locale === 'vi'
@@ -68,6 +75,7 @@ export default function AIChef() {
   async function runAISearch() {
     setLoading(true);
     setLoadingStep(0);
+    setAuthError('');
 
     const stepInterval = setInterval(() => {
       setLoadingStep((s) => (s < loadingMessages.length - 1 ? s + 1 : s));
@@ -87,6 +95,8 @@ export default function AIChef() {
       setModelUsed(response.modelUsed);
       setAiSource(response.source);
       setHasGenerated(true);
+    } catch (err) {
+      setAuthError(err instanceof ApiError ? err.message : t('aiChef.memberOnlyTitle'));
     } finally {
       clearInterval(stepInterval);
       setLoading(false);
@@ -121,7 +131,58 @@ export default function AIChef() {
           </p>
         </section>
 
-        {/* AI Kitchen Studio Layout */}
+        {authLoading ? (
+          <div className="panel" style={{ backgroundColor: 'var(--paper)', textAlign: 'center', padding: '56px 24px' }}>
+            <div className="muted">{t('common.loading')}</div>
+          </div>
+        ) : !user ? (
+          <div
+            className="panel"
+            style={{
+              backgroundColor: 'var(--paper)',
+              maxWidth: 640,
+              margin: '0 auto',
+              padding: '44px 32px',
+              textAlign: 'center',
+            }}
+          >
+            <div
+              style={{
+                width: 64,
+                height: 64,
+                borderRadius: '50%',
+                backgroundColor: 'var(--accent-soft)',
+                color: 'var(--accent)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: 18,
+              }}
+            >
+              <Lock size={28} />
+            </div>
+            <div className="eyebrow" style={{ justifyContent: 'center', color: 'var(--accent)' }}>
+              {t('aiChef.memberOnlyEyebrow')}
+            </div>
+            <h2 className="serif" style={{ fontSize: 30, margin: '8px 0 12px' }}>
+              {t('aiChef.memberOnlyTitle')}
+            </h2>
+            <p className="muted" style={{ maxWidth: 480, margin: '0 auto 28px', lineHeight: 1.6, fontSize: 16 }}>
+              {t('aiChef.memberOnlyDesc')}
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
+              <Link to="/register" className="btn btn-primary" style={{ minHeight: 46, padding: '0 22px', fontSize: 15 }}>
+                <UserPlus size={17} />
+                <span>{t('aiChef.memberOnlyRegisterBtn')}</span>
+              </Link>
+              <Link to="/login" className="btn btn-ghost" style={{ minHeight: 46, padding: '0 22px', fontSize: 15 }}>
+                <LogIn size={17} />
+                <span>{t('aiChef.memberOnlyLoginBtn')}</span>
+              </Link>
+            </div>
+          </div>
+        ) : (
+        /* AI Kitchen Studio Layout */
         <div className="ai-layout">
           {/* Left: Input & Preferences Panel */}
           <aside className="ai-card">
@@ -612,13 +673,28 @@ export default function AIChef() {
                   onClick={runAISearch}
                   style={{ gap: 8 }}
                 >
-                  <ChefHat size={17} />
+                  <Sparkles size={17} />
                   <span>{t('aiChef.tryWithCurrent')}</span>
                 </button>
               </div>
             )}
+            {authError && (
+              <div
+                style={{
+                  marginTop: 16,
+                  padding: '12px 16px',
+                  backgroundColor: 'var(--accent-soft)',
+                  color: 'var(--accent)',
+                  borderRadius: 'var(--radius)',
+                  fontSize: 14,
+                }}
+              >
+                {authError}
+              </div>
+            )}
           </div>
         </div>
+        )}
       </div>
     </main>
   );

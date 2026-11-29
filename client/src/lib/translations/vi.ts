@@ -352,6 +352,12 @@ export const vi: typeof en = {
       'Xương bò, bánh phở, hành tây, gừng',
     ],
     defaultIngredients: 'trứng, cà chua, thịt gà, phô mai',
+    memberOnlyEyebrow: 'Dành riêng cho thành viên',
+    memberOnlyTitle: 'Đầu bếp AI chỉ dành cho tài khoản đã đăng ký',
+    memberOnlyDesc:
+      'Vui lòng tạo tài khoản miễn phí hoặc đăng nhập để sử dụng trợ lý Gemini AI gợi ý công thức nấu ăn từ nguyên liệu có sẵn.',
+    memberOnlyRegisterBtn: 'Đăng ký tài khoản',
+    memberOnlyLoginBtn: 'Đăng nhập',
   },
 
   shopping: {

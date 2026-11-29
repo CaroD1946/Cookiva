@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { env } from '../env';
 import { aiLimiter } from '../middleware/rateLimit';
+import { attachUser, requireAuth, csrfProtection } from '../middleware/auth';
 
 const router = Router();
 
@@ -105,7 +106,7 @@ async function callGeminiWithFallback(prompt: string): Promise<{ text: string; m
   throw new Error(lastError);
 }
 
-router.post('/suggest', aiLimiter, async (req, res, next) => {
+router.post('/suggest', attachUser, requireAuth, csrfProtection, aiLimiter, async (req, res, next) => {
   try {
     const parsed = suggestSchema.safeParse(req.body);
     if (!parsed.success) {

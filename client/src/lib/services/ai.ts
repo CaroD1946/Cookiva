@@ -1,5 +1,6 @@
 import { recipes, Recipe } from '@/lib/data';
 import { AI_RECIPES_KEY, readJson, writeJson } from '@/lib/storage';
+import { api, ApiError } from '@/lib/api';
 
 export type AIRecipeRequest = {
   ingredientsText: string;
@@ -70,10 +71,13 @@ function runLocalFallback(input: AIRecipeRequest): ScoredRecipe[] {
 
 export async function generateRecipeIdeas(input: AIRecipeRequest): Promise<AISuggestResponse> {
   try {
-    const res = await fetch('/api/ai/suggest', {
+    const data = await api<{
+      recipes: ScoredRecipe[];
+      modelUsed: string;
+      source: 'gemini';
+    }>('/ai/suggest', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+      body: {
         ingredients: input.ingredientsText,
         servings: input.servings,
         time: input.time,
@@ -81,19 +85,8 @@ export async function generateRecipeIdeas(input: AIRecipeRequest): Promise<AISug
         cuisine: input.cuisine,
         diet: input.diet,
         locale: input.locale,
-      }),
+      },
     });
-
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData?.error?.message || `HTTP ${res.status}`);
-    }
-
-    const data = (await res.json()) as {
-      recipes: ScoredRecipe[];
-      modelUsed: string;
-      source: 'gemini';
-    };
 
     // Persist generated recipes so View Recipe & Cooking Mode work seamlessly
     const existing = readJson<Recipe[]>(AI_RECIPES_KEY, []);
@@ -106,6 +99,9 @@ export async function generateRecipeIdeas(input: AIRecipeRequest): Promise<AISug
       source: 'gemini',
     };
   } catch (err) {
+    if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+      throw err;
+    }
     return {
       recipes: runLocalFallback(input),
       modelUsed: 'local-matcher',
