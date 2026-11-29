@@ -66,7 +66,9 @@ export default function Home() {
                   {t('home.statPantry')}
                 </div>
                 <div>
-                  <strong style={{ color: 'var(--ink)', fontSize: 16 }}>12+</strong>{' '}
+                  <strong style={{ color: 'var(--ink)', fontSize: 16 }}>
+                    {recipes.length.toLocaleString()}+
+                  </strong>{' '}
                   {t('home.statRecipes')}
                 </div>
                 <div>

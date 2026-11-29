@@ -1,4 +1,5 @@
 import { worldRecipes } from './worldRecipes';
+import { catalogRecipes } from './catalogLoader';
 
 export type Ingredient = {
   name: string;
@@ -604,7 +605,7 @@ const coreRecipes: Recipe[] = [
   },
 ];
 
-export const recipes: Recipe[] = [...coreRecipes, ...worldRecipes];
+export const recipes: Recipe[] = [...coreRecipes, ...worldRecipes, ...catalogRecipes];
 
 export const categories = ['All', 'Main', 'Quick', 'Breakfast', 'Drinks'] as const;
 export const cuisines = [

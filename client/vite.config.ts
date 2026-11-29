@@ -9,6 +9,20 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    chunkSizeWarningLimit: 2500,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) return 'vendor-three';
+          if (id.includes('node_modules/react')) return 'vendor-react';
+          if (id.includes('catalogRecipes.json') || id.includes('worldRecipes.ts')) {
+            return 'recipes-catalog';
+          }
+        },
+      },
+    },
+  },
   server: {
     proxy: {
       '/api': {
