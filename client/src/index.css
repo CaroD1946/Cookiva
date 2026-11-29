@@ -1092,12 +1092,26 @@ h3 {
 
 .auth-side-media {
   position: relative;
-  background-color: var(--ink);
+  background-color: #1A1614;
   color: #FFFFFF;
   padding: 48px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.auth-side-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 15, 13, 0.58) 0%,
+    rgba(18, 15, 13, 0.22) 45%,
+    rgba(18, 15, 13, 0.88) 100%
+  );
 }
 
 .auth-side-media > img {
@@ -1106,7 +1120,7 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.45;
+  opacity: 0.72;
 }
 
 .auth-card {

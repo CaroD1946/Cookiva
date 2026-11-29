@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { Mail, Lock, Eye, EyeOff, CheckCircle2, ChefHat, LogOut } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, CheckCircle2, LogOut } from 'lucide-react';
 import { useT } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { ApiError } from '@/lib/api';
@@ -14,11 +14,13 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [info, setInfo] = useState('');
   const [success, setSuccess] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+    setInfo('');
 
     if (!email.trim() || !password) {
       setError(t('auth.errorFillBoth'));
@@ -37,11 +39,6 @@ export default function Login() {
     } finally {
       setLoading(false);
     }
-  }
-
-  function handleDemoFill() {
-    setEmail('admin@carod.local');
-    setPassword('123456');
   }
 
   return (
@@ -181,17 +178,21 @@ export default function Login() {
                 }}
               >
                 <span>{t('auth.passwordLabel')}</span>
-                <span
+                <button
+                  type="button"
                   style={{
                     fontSize: 12,
                     color: 'var(--muted)',
                     cursor: 'pointer',
                     textDecoration: 'underline',
                   }}
-                  onClick={() => alert(t('auth.demoPasswordReset'))}
+                  onClick={() => {
+                    setError('');
+                    setInfo(t('auth.demoPasswordReset'));
+                  }}
                 >
                   {t('auth.forgotPassword')}
-                </span>
+                </button>
               </div>
               <div style={{ position: 'relative' }}>
                 <Lock
@@ -232,7 +233,7 @@ export default function Login() {
               </div>
             </label>
 
-            {/* Error & Success States */}
+            {/* Error & Info & Success States */}
             {error && (
               <div
                 style={{
@@ -244,6 +245,21 @@ export default function Login() {
                 }}
               >
                 {error}
+              </div>
+            )}
+
+            {info && (
+              <div
+                style={{
+                  padding: '10px 14px',
+                  backgroundColor: 'var(--paper-warm)',
+                  color: 'var(--ink)',
+                  borderRadius: 'var(--radius-sm)',
+                  fontSize: 13,
+                  border: '1px solid var(--line)',
+                }}
+              >
+                {info}
               </div>
             )}
 
@@ -273,17 +289,6 @@ export default function Login() {
               style={{ height: 48, fontSize: 15, marginTop: 4 }}
             >
               {loading ? t('auth.loggingIn') : t('auth.loginBtn')}
-            </button>
-
-            {/* Quick Demo Pre-fill */}
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={handleDemoFill}
-              style={{ height: 42, fontSize: 13, color: 'var(--muted)' }}
-            >
-              <ChefHat size={14} />
-              <span>{t('auth.fillDemo')}</span>
             </button>
           </form>
 
