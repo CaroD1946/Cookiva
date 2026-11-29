@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import {
   Heart,
@@ -7,10 +7,14 @@ import {
   SlidersHorizontal,
   ArrowRight,
   Award,
+  LogOut,
+  LogIn,
+  UserPlus,
 } from 'lucide-react';
 import { FAVORITES_KEY, SHOPPING_KEY, PREFERENCES_KEY, readJson, writeJson } from '@/lib/storage';
 import { recipes } from '@/lib/data';
 import { useT } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth';
 
 type Preferences = {
   metric: boolean;
@@ -21,6 +25,9 @@ type Preferences = {
 
 export default function Profile() {
   const { t, getCuisineLabel } = useT();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+  const [loggingOut, setLoggingOut] = useState(false);
   const [favoriteCount, setFavoriteCount] = useState(0);
   const [shoppingCount, setShoppingCount] = useState(0);
   const [prefs, setPrefs] = useState<Preferences>({
@@ -51,6 +58,16 @@ export default function Profile() {
     writeJson(PREFERENCES_KEY, next);
   }
 
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await logout();
+      navigate('/login');
+    } finally {
+      setLoggingOut(false);
+    }
+  }
+
   // Cooking history demo items
   const historyRecipes = [recipes[0], recipes[3], recipes[4]];
 
@@ -58,16 +75,59 @@ export default function Profile() {
     <main>
       <div className="container" style={{ padding: '36px 0 72px' }}>
         {/* Editorial Header */}
-        <section style={{ marginBottom: 36 }}>
-          <div className="eyebrow" style={{ color: 'var(--green)' }}>
-            {t('profile.pageEyebrow')}
+        <section
+          style={{
+            marginBottom: 36,
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 16,
+          }}
+        >
+          <div>
+            <div className="eyebrow" style={{ color: 'var(--green)' }}>
+              {t('profile.pageEyebrow')}
+            </div>
+            <h1 className="serif" style={{ margin: '8px 0 10px' }}>
+              {user
+                ? t('profile.signedInTitle', { name: user.name.split(' ')[0] || user.name })
+                : t('profile.guestTitle')}
+            </h1>
+            <p className="muted" style={{ maxWidth: 640, fontSize: 17, margin: 0 }}>
+              {user ? t('profile.pageSubtitle') : t('profile.guestDesc')}
+            </p>
           </div>
-          <h1 className="serif" style={{ margin: '8px 0 10px' }}>
-            {t('profile.pageTitle')}
-          </h1>
-          <p className="muted" style={{ maxWidth: 640, fontSize: 17, margin: 0 }}>
-            {t('profile.pageSubtitle')}
-          </p>
+
+          {user ? (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              style={{
+                borderColor: 'var(--accent-border)',
+                color: 'var(--accent)',
+                minHeight: 42,
+                padding: '0 18px',
+                fontSize: 14,
+              }}
+            >
+              <LogOut size={16} />
+              <span>{loggingOut ? t('auth.loggingOut') : t('profile.logoutBtn')}</span>
+            </button>
+          ) : (
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <Link to="/login" className="btn btn-primary" style={{ minHeight: 42, fontSize: 14 }}>
+                <LogIn size={16} />
+                <span>{t('profile.loginNow')}</span>
+              </Link>
+              <Link to="/register" className="btn btn-ghost" style={{ minHeight: 42, fontSize: 14 }}>
+                <UserPlus size={16} />
+                <span>{t('profile.registerNow')}</span>
+              </Link>
+            </div>
+          )}
         </section>
 
         <div
@@ -105,13 +165,13 @@ export default function Profile() {
                     boxShadow: 'var(--shadow-sm)',
                   }}
                 >
-                  C
+                  {(user?.name || 'G').charAt(0).toUpperCase()}
                 </div>
 
                 <div style={{ flex: 1, minWidth: 200 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                     <h2 className="serif" style={{ margin: 0, fontSize: 26 }}>
-                      Caro Nguyen
+                      {user ? user.name : t('profile.guestTitle')}
                     </h2>
                     <span
                       style={{
@@ -127,12 +187,12 @@ export default function Profile() {
                       }}
                     >
                       <Award size={13} />
-                      <span>{t('profile.chefTag')}</span>
+                      <span>{user?.role === 'ADMIN' ? 'Admin' : t('profile.chefTag')}</span>
                     </span>
                   </div>
 
                   <p className="muted" style={{ margin: '4px 0 12px', fontSize: 14 }}>
-                    {t('profile.homeCookDesc')}
+                    {user ? `${user.email}${user.bio ? ` · ${user.bio}` : ''}` : t('profile.guestDesc')}
                   </p>
 
                   <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

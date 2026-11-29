@@ -1,11 +1,14 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { Mail, Lock, Eye, EyeOff, CheckCircle2, ChefHat } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, CheckCircle2, ChefHat, LogOut } from 'lucide-react';
 import { useT } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth';
+import { ApiError } from '@/lib/api';
 
 export default function Login() {
   const { t } = useT();
   const navigate = useNavigate();
+  const { user, login, logout } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -13,28 +16,32 @@ export default function Login() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
 
-    if (!email || !password) {
+    if (!email.trim() || !password) {
       setError(t('auth.errorFillBoth'));
       return;
     }
 
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      await login(email.trim(), password);
       setSuccess(true);
       setTimeout(() => {
         navigate('/profile');
-      }, 1000);
-    }, 600);
+      }, 450);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : t('common.error'));
+    } finally {
+      setLoading(false);
+    }
   }
 
   function handleDemoFill() {
-    setEmail('caro@cookiva.studio');
-    setPassword('demoPass123!');
+    setEmail('admin@carod.local');
+    setPassword('123456');
   }
 
   return (
@@ -97,6 +104,44 @@ export default function Login() {
           <p className="muted" style={{ margin: '0 0 28px', fontSize: 15, lineHeight: 1.5 }}>
             {t('auth.loginSubtitle')}
           </p>
+
+          {user && !success && (
+            <div
+              style={{
+                padding: '14px 16px',
+                marginBottom: 20,
+                backgroundColor: 'var(--paper-warm)',
+                border: '1px solid var(--line)',
+                borderRadius: 'var(--radius)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 12,
+                flexWrap: 'wrap',
+              }}
+            >
+              <div style={{ fontSize: 14 }}>
+                <div style={{ fontWeight: 700, color: 'var(--ink)' }}>{user.name}</div>
+                <div className="muted" style={{ fontSize: 13 }}>
+                  {t('auth.alreadySignedInAs', { email: user.email })}
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <Link to="/profile" className="btn btn-soft" style={{ minHeight: 36, padding: '0 12px', fontSize: 13 }}>
+                  {t('nav.profile')}
+                </Link>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => logout()}
+                  style={{ minHeight: 36, padding: '0 12px', fontSize: 13, color: 'var(--accent)' }}
+                >
+                  <LogOut size={14} />
+                  <span>{t('auth.logoutBtn')}</span>
+                </button>
+              </div>
+            </div>
+          )}
 
           <form className="form-stack" onSubmit={submit}>
             {/* Email Field */}

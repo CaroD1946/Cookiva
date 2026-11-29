@@ -11,10 +11,15 @@ import {
   Sparkles,
   X,
   Clock,
+  LogOut,
+  LogIn,
+  UserPlus,
+  Shield,
 } from 'lucide-react';
 import { FAVORITES_KEY, readJson } from '@/lib/storage';
 import { recipes, getLocalizedRecipe } from '@/lib/data';
 import { useT } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -27,11 +32,14 @@ export function Navbar() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { t, locale, getCuisineLabel } = useT();
+  const { user, logout } = useAuth();
   const [favoriteCount, setFavoriteCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [searchFocused, setSearchFocused] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const searchWrapRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const paramSearch = searchParams.get('search');
@@ -47,10 +55,17 @@ export function Navbar() {
       if (searchWrapRef.current && !searchWrapRef.current.contains(e.target as Node)) {
         setSearchFocused(false);
       }
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
+      }
     }
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
+
+  useEffect(() => {
+    setUserMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const updateCount = () => {
@@ -336,14 +351,174 @@ export function Navbar() {
             )}
           </Link>
 
-          <Link
-            className="icon-btn"
-            to="/profile"
-            aria-label={t('nav.yourProfile')}
-            title={t('nav.profile')}
-          >
-            <User size={18} strokeWidth={2} />
-          </Link>
+          <div style={{ position: 'relative' }} ref={userMenuRef}>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setUserMenuOpen((prev) => !prev)}
+              aria-label={t('nav.yourProfile')}
+              aria-expanded={userMenuOpen}
+              title={user ? user.name : t('nav.profile')}
+              style={
+                user
+                  ? {
+                      backgroundColor: 'var(--accent-soft)',
+                      borderColor: 'var(--accent-border)',
+                      color: 'var(--accent)',
+                      fontWeight: 700,
+                      fontSize: 14,
+                    }
+                  : undefined
+              }
+            >
+              {user ? user.name.charAt(0).toUpperCase() : <User size={18} strokeWidth={2} />}
+            </button>
+
+            {userMenuOpen && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 10px)',
+                  right: 0,
+                  width: 240,
+                  backgroundColor: 'var(--paper)',
+                  border: '1px solid var(--line)',
+                  borderRadius: 16,
+                  boxShadow: 'var(--shadow-lg)',
+                  padding: 8,
+                  zIndex: 220,
+                }}
+              >
+                {user ? (
+                  <>
+                    <div
+                      style={{
+                        padding: '10px 12px',
+                        borderBottom: '1px solid var(--line-light)',
+                        marginBottom: 6,
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: 14,
+                          fontWeight: 700,
+                          color: 'var(--ink)',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {user.name}
+                      </div>
+                      <div
+                        className="muted"
+                        style={{
+                          fontSize: 12,
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {user.email}
+                      </div>
+                    </div>
+
+                    <Link
+                      to="/profile"
+                      className="custom-select-option"
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', justifyContent: 'flex-start' }}
+                    >
+                      <User size={15} />
+                      <span>{t('nav.profile')}</span>
+                    </Link>
+
+                    <Link
+                      to="/favorites"
+                      className="custom-select-option"
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', justifyContent: 'flex-start' }}
+                    >
+                      <Heart size={15} />
+                      <span>{t('nav.favorites')}</span>
+                    </Link>
+
+                    {user.role === 'ADMIN' && (
+                      <Link
+                        to="/admin"
+                        className="custom-select-option"
+                        style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', justifyContent: 'flex-start' }}
+                      >
+                        <Shield size={15} />
+                        <span>{t('nav.admin')}</span>
+                      </Link>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        setUserMenuOpen(false);
+                        await logout();
+                        navigate('/login');
+                      }}
+                      className="custom-select-option"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                        padding: '9px 12px',
+                        justifyContent: 'flex-start',
+                        width: '100%',
+                        color: 'var(--accent)',
+                        borderTop: '1px solid var(--line-light)',
+                        marginTop: 6,
+                        paddingTop: 10,
+                      }}
+                    >
+                      <LogOut size={15} />
+                      <span>{t('auth.logoutBtn')}</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      className="custom-select-option"
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', justifyContent: 'flex-start', fontWeight: 600 }}
+                    >
+                      <LogIn size={15} style={{ color: 'var(--accent)' }} />
+                      <span>{t('nav.login')}</span>
+                    </Link>
+
+                    <Link
+                      to="/register"
+                      className="custom-select-option"
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', justifyContent: 'flex-start' }}
+                    >
+                      <UserPlus size={15} />
+                      <span>{t('nav.register')}</span>
+                    </Link>
+
+                    <Link
+                      to="/profile"
+                      className="custom-select-option"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                        padding: '9px 12px',
+                        justifyContent: 'flex-start',
+                        borderTop: '1px solid var(--line-light)',
+                        marginTop: 6,
+                        paddingTop: 10,
+                      }}
+                    >
+                      <User size={15} />
+                      <span>{t('nav.profile')}</span>
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </header>

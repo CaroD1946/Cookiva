@@ -38,7 +38,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    setLoading(true);
     setError(null);
     try {
       const res = await api<{ user: User }>('/auth/login', {
@@ -50,13 +49,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const msg = err instanceof ApiError ? err.message : 'Lỗi đăng nhập';
       setError(msg);
       throw err;
-    } finally {
-      setLoading(false);
     }
   };
 
   const register = async (name: string, email: string, password: string) => {
-    setLoading(true);
     setError(null);
     try {
       const res = await api<{ user: User }>('/auth/register', {
@@ -68,19 +64,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const msg = err instanceof ApiError ? err.message : 'Lỗi đăng ký';
       setError(msg);
       throw err;
-    } finally {
-      setLoading(false);
     }
   };
 
   const logout = async () => {
     try {
       await api('/auth/logout', { method: 'POST' });
+    } catch {
+      // Clear local session state even if request fails
+    } finally {
       setUser(null);
       setError(null);
-    } catch (err) {
-      // Logout anyway
-      setUser(null);
     }
   };
 

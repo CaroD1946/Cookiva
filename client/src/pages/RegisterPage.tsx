@@ -1,29 +1,38 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { User, Mail, Lock, CheckCircle2 } from 'lucide-react';
+import { User, Mail, Lock, CheckCircle2, LogOut } from 'lucide-react';
 import { useT } from '@/lib/i18n';
 import { CustomSelect } from '@/components/CustomSelect';
+import { useAuth } from '@/lib/auth';
+import { ApiError } from '@/lib/api';
 
 export default function Register() {
   const { t } = useT();
   const navigate = useNavigate();
+  const { user, register, logout } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [cuisineGoal, setCuisineGoal] = useState('Vietnamese & Asian');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
+    setError('');
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      await register(name.trim(), email.trim(), password);
       setSuccess(true);
       setTimeout(() => {
         navigate('/profile');
-      }, 1200);
-    }, 600);
+      }, 600);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : t('common.error'));
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -86,6 +95,39 @@ export default function Register() {
           <p className="muted" style={{ margin: '0 0 28px', fontSize: 15, lineHeight: 1.5 }}>
             {t('auth.registerSubtitle')}
           </p>
+
+          {user && !success && (
+            <div
+              style={{
+                padding: '14px 16px',
+                marginBottom: 20,
+                backgroundColor: 'var(--paper-warm)',
+                border: '1px solid var(--line)',
+                borderRadius: 'var(--radius)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 12,
+                flexWrap: 'wrap',
+              }}
+            >
+              <div style={{ fontSize: 14 }}>
+                <div style={{ fontWeight: 700, color: 'var(--ink)' }}>{user.name}</div>
+                <div className="muted" style={{ fontSize: 13 }}>
+                  {t('auth.alreadySignedInAs', { email: user.email })}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => logout()}
+                style={{ minHeight: 36, padding: '0 12px', fontSize: 13, color: 'var(--accent)' }}
+              >
+                <LogOut size={14} />
+                <span>{t('auth.logoutBtn')}</span>
+              </button>
+            </div>
+          )}
 
           <form className="form-stack" onSubmit={submit}>
             {/* Full Name */}
@@ -183,6 +225,20 @@ export default function Register() {
                 ]}
               />
             </label>
+
+            {error && (
+              <div
+                style={{
+                  padding: '10px 14px',
+                  backgroundColor: 'var(--accent-soft)',
+                  color: 'var(--accent)',
+                  borderRadius: 'var(--radius-sm)',
+                  fontSize: 14,
+                }}
+              >
+                {error}
+              </div>
+            )}
 
             {success && (
               <div
