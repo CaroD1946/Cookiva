@@ -39,3 +39,8 @@ server/prisma/*.db-journal
 # archives & scratch
 *.zip
 .audit-probe
+
+# local AI 3D pipeline runtime & large caches
+pipeline-3d/.venv-triposr/
+pipeline-3d/TripoSR/
+pipeline-3d/workspace/

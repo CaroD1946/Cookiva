@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cookiva
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: npm --prefix server run render-build
+    startCommand: node server/dist/src/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

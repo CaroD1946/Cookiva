@@ -191,7 +191,11 @@ export function RecipeDetailView({ recipe: initialRecipe, relatedRecipes }: Reci
                 backgroundColor: 'var(--paper)',
               }}
             >
-              <Dish3DViewer recipe={r} onJumpToSection={scrollToSection} />
+              <Dish3DViewer
+                recipe={r}
+                onJumpToSection={scrollToSection}
+                onFallbackToPhoto={() => setViewMode('photo')}
+              />
             </div>
           )}
 

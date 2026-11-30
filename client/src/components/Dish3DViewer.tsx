@@ -1,7 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { Food3DAssetManager } from '@/components/food3d/Food3DAssetManager';
+
+const LazyFood3DViewer = lazy(() =>
+  import('@/components/food3d/Food3DViewer').then((m) => ({ default: m.Food3DViewer })),
+);
 import {
   RotateCcw,
   Sparkles,
@@ -10,6 +15,10 @@ import {
   Layers,
   MousePointerClick,
   RotateCw,
+  Eye,
+  EyeOff,
+  Focus,
+  Maximize2,
 } from 'lucide-react';
 import { recipes, type Recipe } from '@/lib/data';
 import { useT } from '@/lib/i18n';
@@ -29,6 +38,7 @@ export interface DishPartMeta {
 interface Dish3DViewerProps {
   recipe: Recipe;
   onJumpToSection?: (sectionId: 'ingredients' | 'steps') => void;
+  onFallbackToPhoto?: () => void;
 }
 
 type DishArchetype = 'soup' | 'drink' | 'pizza' | 'burger' | 'plate';
@@ -263,17 +273,76 @@ function createBreadTexture(baseHex: string): THREE.CanvasTexture {
   return tex;
 }
 
-export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
+export function Dish3DViewer(props: Dish3DViewerProps) {
+  const [hasGlb, setHasGlb] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setHasGlb(null);
+    Food3DAssetManager.getEntry(props.recipe.slug)
+      .then((entry) => {
+        if (active) setHasGlb(Boolean(entry));
+      })
+      .catch(() => {
+        if (active) setHasGlb(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [props.recipe.slug]);
+
+  if (hasGlb === null) {
+    return (
+      <div style={{ height: 360, display: 'grid', placeItems: 'center', color: 'var(--muted)', fontSize: 13 }}>
+        ...
+      </div>
+    );
+  }
+
+  if (hasGlb) {
+    return (
+      <Suspense
+        fallback={
+          <div style={{ height: 360, display: 'grid', placeItems: 'center', color: 'var(--muted)', fontSize: 13 }}>
+            Loading 3D Engine...
+          </div>
+        }
+      >
+        <LazyFood3DViewer
+          recipe={props.recipe}
+          onJumpToSection={props.onJumpToSection}
+          onFallbackToPhoto={props.onFallbackToPhoto}
+        />
+      </Suspense>
+    );
+  }
+
+  return <ProceduralDish3DViewer {...props} />;
+}
+
+function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
   const { locale } = useT();
   const isVi = locale === 'vi';
   const mountRef = useRef<HTMLDivElement>(null);
 
   const archetype = useMemo(() => detectArchetype(recipe), [recipe]);
-  const parts = useMemo(() => buildDishParts(recipe, archetype, locale), [recipe, archetype, locale]);
+  const [refTintHex, setRefTintHex] = useState<string | null>(null);
+  const parts = useMemo(() => {
+    const base = buildDishParts(recipe, archetype, locale);
+    if (refTintHex) {
+      const broth = base.find((p) => p.id === 'broth-base');
+      if (broth) broth.colorHex = refTintHex;
+    }
+    return base;
+  }, [recipe, archetype, locale, refTintHex]);
 
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(parts[0]?.id ?? null);
   const [autoSpin, setAutoSpin] = useState(false);
+  const [explodeFactor, setExplodeFactor] = useState(0);
+  const [focusMode, setFocusMode] = useState(false);
+  const [hiddenIds, setHiddenIds] = useState<Set<string>>(() => new Set());
+  const [isolatedId, setIsolatedId] = useState<string | null>(null);
   const [resetTick, setResetTick] = useState(0);
   const [pins, setPins] = useState<ScreenPin[]>([]);
 
@@ -284,10 +353,57 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
   activeIdRef.current = activeId;
   const autoSpinRef = useRef<boolean>(autoSpin);
   autoSpinRef.current = autoSpin;
+  const explodeRef = useRef<number>(explodeFactor);
+  explodeRef.current = explodeFactor;
+  const focusRef = useRef<boolean>(focusMode);
+  focusRef.current = focusMode;
+  const hiddenRef = useRef<Set<string>>(hiddenIds);
+  hiddenRef.current = hiddenIds;
+  const isolatedRef = useRef<string | null>(isolatedId);
+  isolatedRef.current = isolatedId;
+
+  // Sample dominant warm/food tone from reference photo when CORS permits
+  useEffect(() => {
+    let active = true;
+    setRefTintHex(null);
+    const imgEl = new Image();
+    imgEl.crossOrigin = 'anonymous';
+    imgEl.onload = () => {
+      if (!active) return;
+      try {
+        const c = document.createElement('canvas');
+        c.width = 24;
+        c.height = 24;
+        const ctx = c.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(imgEl, 0, 0, 24, 24);
+        const px = ctx.getImageData(4, 4, 16, 16).data;
+        let r = 0, g = 0, b = 0, cnt = 0;
+        for (let i = 0; i < px.length; i += 4) {
+          const lum = (px[i] + px[i + 1] + px[i + 2]) / 3;
+          if (lum > 35 && lum < 235) {
+            r += px[i]; g += px[i + 1]; b += px[i + 2]; cnt++;
+          }
+        }
+        if (cnt > 0) {
+          const hex = `#${[r, g, b].map((v) => Math.round(v / cnt).toString(16).padStart(2, '0')).join('')}`;
+          setRefTintHex(hex);
+        }
+      } catch {
+        // Cross-origin image without CORS headers; keep ingredient-derived palette
+      }
+    };
+    imgEl.src = recipe.image;
+    return () => { active = false; };
+  }, [recipe.image]);
 
   useEffect(() => {
     setSelectedId(parts[0]?.id ?? null);
     setHoveredId(null);
+    setExplodeFactor(0);
+    setFocusMode(false);
+    setHiddenIds(new Set());
+    setIsolatedId(null);
   }, [recipe.slug, parts]);
 
   useEffect(() => {
@@ -359,7 +475,8 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
 
     const interactiveMeshes: THREE.Object3D[] = [];
     const partMap = new Map<string, THREE.Object3D[]>();
-    const baseYMap = new Map<THREE.Object3D, number>();
+    const basePosMap = new Map<THREE.Object3D, THREE.Vector3>();
+    const explodeVecMap = new Map<THREE.Object3D, THREE.Vector3>();
     const pinAnchorMap = new Map<string, THREE.Vector3>();
     const disposableGeos: THREE.BufferGeometry[] = [matGeo];
     const disposableMats: THREE.Material[] = [matMat];
@@ -392,7 +509,11 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
       }
 
       interactiveMeshes.push(obj);
-      baseYMap.set(obj, obj.position.y);
+      basePosMap.set(obj, obj.position.clone());
+      const radial = new THREE.Vector3(obj.position.x, 0, obj.position.z);
+      if (radial.lengthSq() > 0.01) radial.normalize().multiplyScalar(0.45);
+      const yLift = partId === 'broth-base' ? 0.18 : 0.65 + (partMap.size % 4) * 0.18;
+      explodeVecMap.set(obj, new THREE.Vector3(radial.x, yLift, radial.z));
       const arr = partMap.get(partId) || [];
       arr.push(obj);
       partMap.set(partId, arr);
@@ -853,22 +974,36 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
     let rafId = 0;
     const clock = new THREE.Clock();
     const projVec = new THREE.Vector3();
+    const targetPosVec = new THREE.Vector3();
     let frameCount = 0;
+    let curExplode = 0;
 
     function animate() {
       rafId = requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
       const curActive = activeIdRef.current;
+      const curIsolated = isolatedRef.current;
+      const curHidden = hiddenRef.current;
+      const curFocus = focusRef.current;
+      curExplode += (explodeRef.current - curExplode) * 0.14;
       controls.autoRotate = autoSpinRef.current;
       controls.autoRotateSpeed = 0.8;
 
       partMap.forEach((objs, pid) => {
         const isHighlighted = pid === curActive;
+        const isVisible = curIsolated ? pid === curIsolated : !curHidden.has(pid);
+        const isDimmed = Boolean(curFocus && curActive && pid !== curActive);
         objs.forEach((obj) => {
-          const baseY = baseYMap.get(obj) ?? 0;
-          const lift = pid === 'broth-base' ? 0.03 : 0.14;
-          const targetY = isHighlighted ? baseY + lift + Math.sin(elapsed * 3.2) * 0.015 : baseY;
-          obj.position.y += (targetY - obj.position.y) * 0.16;
+          obj.visible = isVisible;
+          const basePos = basePosMap.get(obj);
+          const expVec = explodeVecMap.get(obj);
+          if (basePos) {
+            targetPosVec.copy(basePos);
+            if (expVec) targetPosVec.addScaledVector(expVec, curExplode);
+            const lift = pid === 'broth-base' ? 0.03 : 0.14;
+            if (isHighlighted) targetPosVec.y += lift + Math.sin(elapsed * 3.2) * 0.015;
+            obj.position.lerp(targetPosVec, 0.16);
+          }
 
           obj.traverse((child) => {
             const mesh = child as THREE.Mesh;
@@ -877,6 +1012,17 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
               if ('emissive' in mat) {
                 mat.emissive.set(isHighlighted ? '#D94F35' : '#000000');
                 mat.emissiveIntensity = isHighlighted ? 0.34 : 0;
+              }
+              if (mat.userData.origOpacity === undefined) {
+                mat.userData.origOpacity = mat.opacity;
+                mat.userData.origTransparent = mat.transparent;
+              }
+              if (isDimmed) {
+                mat.transparent = true;
+                mat.opacity = Math.min(mat.userData.origOpacity, 0.28);
+              } else {
+                mat.transparent = mat.userData.origTransparent;
+                mat.opacity = mat.userData.origOpacity;
               }
             }
           });
@@ -977,6 +1123,21 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
 
         <button
           type="button"
+          onClick={() => setFocusMode((f) => !f)}
+          title={isVi ? 'Tập trung vào nguyên liệu đang chọn' : 'Focus selected ingredient'}
+          className="icon-btn"
+          style={{
+            width: 34,
+            height: 34,
+            borderColor: focusMode ? 'var(--accent)' : 'var(--line)',
+            color: focusMode ? 'var(--accent)' : 'var(--ink)',
+          }}
+        >
+          <Focus size={15} />
+        </button>
+
+        <button
+          type="button"
           onClick={() => setAutoSpin((s) => !s)}
           title={isVi ? 'Bật/tắt tự xoay' : 'Toggle auto-rotate'}
           className="icon-btn"
@@ -992,7 +1153,14 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
 
         <button
           type="button"
-          onClick={() => setResetTick((t) => t + 1)}
+          onClick={() => {
+            setExplodeFactor(0);
+            setFocusMode(false);
+            setHiddenIds(new Set());
+            setIsolatedId(null);
+            setAutoSpin(false);
+            setResetTick((t) => t + 1);
+          }}
           title={isVi ? 'Đặt lại góc nhìn 3D' : 'Reset 3D camera'}
           className="icon-btn"
           style={{ width: 34, height: 34 }}
@@ -1003,7 +1171,7 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
 
       {/* 3D Canvas + Floating Projected Hotspot Pins */}
       <div style={{ position: 'relative', width: '100%', height: 350, flexShrink: 0 }}>
-        <div ref={mountRef} style={{ width: '100%', height: '100%' }} />
+        <div ref={mountRef} style={{ width: '100%', height: '100%', touchAction: 'none' }} />
 
         {/* Projected 2D Hotspot Labels over 3D Ingredients */}
         <div
@@ -1206,7 +1374,80 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
         </div>
       )}
 
-      {/* Quick Select Pills */}
+        {/* Exploded View & Isolate Controls */}
+      <div
+        style={{
+          margin: '0 14px 10px',
+          padding: '10px 12px',
+          borderRadius: 'var(--radius)',
+          backgroundColor: 'var(--paper-warm)',
+          border: '1px solid var(--line)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: 10,
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: '1 1 170px' }}>
+          <Maximize2 size={14} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+          <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink)', whiteSpace: 'nowrap' }}>
+            {isVi ? 'Tách lớp:' : 'Explode:'}
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={Math.round(explodeFactor * 100)}
+            onChange={(e) => setExplodeFactor(Number(e.target.value) / 100)}
+            aria-label={isVi ? 'Khoảng cách tách nguyên liệu' : 'Exploded view distance'}
+            style={{ width: '100%', accentColor: 'var(--accent)' }}
+          />
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={() => setExplodeFactor((v) => (v > 0.2 ? 0 : 1))}
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              padding: '4px 10px',
+              borderRadius: 'var(--radius-full)',
+              border: '1px solid var(--line)',
+              backgroundColor: explodeFactor > 0.2 ? 'var(--accent)' : 'var(--paper)',
+              color: explodeFactor > 0.2 ? '#FFFFFF' : 'var(--ink)',
+            }}
+          >
+            {explodeFactor > 0.2 ? (isVi ? 'Ghép lại' : 'Assemble') : isVi ? 'Tách nguyên liệu' : 'Explode'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (!activePart) return;
+              if (isolatedId === activePart.id) setIsolatedId(null);
+              else {
+                setIsolatedId(activePart.id);
+                setHiddenIds(new Set());
+              }
+            }}
+            disabled={!activePart}
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              padding: '4px 10px',
+              borderRadius: 'var(--radius-full)',
+              border: '1px solid var(--line)',
+              backgroundColor: isolatedId ? 'var(--accent-soft)' : 'var(--paper)',
+              color: isolatedId ? 'var(--accent)' : 'var(--ink)',
+            }}
+          >
+            {isolatedId ? (isVi ? 'Hiện tất cả' : 'Show All') : isVi ? 'Chỉ xem món này' : 'Isolate'}
+          </button>
+        </div>
+      </div>
+
+      {/* Quick Select Pills with Hide/Show */}
       <div
         style={{
           padding: '0 14px 14px',
@@ -1233,26 +1474,51 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
         </span>
         {parts.map((p) => {
           const active = p.id === activeId;
+          const isHidden = isolatedId ? isolatedId !== p.id : hiddenIds.has(p.id);
           return (
-            <button
+            <div
               key={p.id}
-              type="button"
-              onMouseEnter={() => setHoveredId(p.id)}
-              onMouseLeave={() => setHoveredId(null)}
-              onClick={() => setSelectedId(p.id)}
               style={{
-                fontSize: 12,
-                fontWeight: active ? 700 : 500,
-                padding: '4px 10px',
+                display: 'inline-flex',
+                alignItems: 'center',
                 borderRadius: 'var(--radius-full)',
                 border: `1px solid ${active ? 'var(--accent)' : 'var(--line)'}`,
                 backgroundColor: active ? 'var(--accent-soft)' : 'var(--paper)',
-                color: active ? 'var(--accent)' : 'var(--ink)',
-                transition: 'all 0.15s ease',
+                opacity: isHidden ? 0.5 : 1,
+                overflow: 'hidden',
               }}
             >
-              {p.title}
-            </button>
+              <button
+                type="button"
+                onMouseEnter={() => setHoveredId(p.id)}
+                onMouseLeave={() => setHoveredId(null)}
+                onClick={() => setSelectedId(p.id)}
+                style={{
+                  fontSize: 12,
+                  fontWeight: active ? 700 : 500,
+                  padding: '4px 8px 4px 10px',
+                  color: active ? 'var(--accent)' : 'var(--ink)',
+                }}
+              >
+                {p.title}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsolatedId(null);
+                  setHiddenIds((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(p.id)) next.delete(p.id);
+                    else next.add(p.id);
+                    return next;
+                  });
+                }}
+                title={isHidden ? (isVi ? 'Hiện thành phần' : 'Show layer') : isVi ? 'Ẩn thành phần' : 'Hide layer'}
+                style={{ padding: '4px 8px 4px 4px', color: 'var(--muted)', display: 'inline-flex', alignItems: 'center' }}
+              >
+                {isHidden ? <EyeOff size={12} /> : <Eye size={12} />}
+              </button>
+            </div>
           );
         })}
       </div>
