@@ -143,7 +143,7 @@ def main():
         mc_res,
         "--bake-texture",
         "--model-save-format",
-        "glb",
+        "obj",
     ]
     print(f"[Step 2] Running TripoSR ({device}, chunk={chunk_size}, mc_res={mc_res})...")
     subprocess.run(cmd, check=True)

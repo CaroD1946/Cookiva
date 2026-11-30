@@ -3,10 +3,10 @@
   "model": "model.glb",
   "thumbnail": "thumbnail.webp",
   "rootNode": "FoodRoot",
-  "source": "sculpted-test-asset",
+  "source": "triposr-blender",
   "camera": {
-    "position": [0, 2.75, 3.65],
-    "target": [0, 0.52, 0],
+    "position": [0, 3.65, 2.85],
+    "target": [0, 0.58, 0],
     "minDistance": 2.1,
     "maxDistance": 6.4
   },
