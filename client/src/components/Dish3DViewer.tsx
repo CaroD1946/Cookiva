@@ -372,7 +372,8 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
   const [pins, setPins] = useState<ScreenPin[]>([]);
 
   const activeId = hoveredId ?? selectedId;
-  const activePart = parts.find((p) => p.id === activeId) ?? parts[0] ?? null;
+  // Inspector card tracks selectedId (click) so hovering layer pills never causes layout shift jitter.
+  const activePart = parts.find((p) => p.id === selectedId) ?? parts[0] ?? null;
 
   const activeIdRef = useRef<string | null>(activeId);
   activeIdRef.current = activeId;

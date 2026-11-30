@@ -67,7 +67,8 @@ export function Food3DViewer({
   const loadedModelRef = useRef<LoadedFoodModel | null>(null);
 
   const activeName = hoveredName ?? selectedName;
-  const activeObj = objects.find((o) => o.objectName === activeName) ?? objects[0] ?? null;
+  // Inspector card tracks selectedName (click) rather than hover so hovering pills never shifts layout height.
+  const activeObj = objects.find((o) => o.objectName === selectedName) ?? objects[0] ?? null;
 
   const activeNameRef = useRef<string | null>(activeName);
   activeNameRef.current = activeName;
