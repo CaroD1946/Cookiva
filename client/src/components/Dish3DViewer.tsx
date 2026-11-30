@@ -41,7 +41,17 @@ interface Dish3DViewerProps {
   onFallbackToPhoto?: () => void;
 }
 
-type DishArchetype = 'soup' | 'drink' | 'pizza' | 'burger' | 'plate';
+type DishArchetype =
+  | 'soup'
+  | 'drink'
+  | 'pizza'
+  | 'burger'
+  | 'pasta'
+  | 'rice_bowl'
+  | 'salad'
+  | 'cake_dessert'
+  | 'steak_grill'
+  | 'plate';
 
 interface ScreenPin {
   id: string;
@@ -56,16 +66,31 @@ function detectArchetype(recipe: Recipe): DishArchetype {
   const hay = `${recipe.slug} ${recipe.name} ${recipe.category}`.toLowerCase();
   if (recipe.category === 'Drinks') return 'drink';
   if (
-    /pho|ramen|udon|soup|jjigae|tom-yum|miso|minestrone|chowder|pozole|khao-soi|canh|hu-tieu|congee|bun-bo|curry|massaman|tagine|feijoada|dal|chana|butter-chicken|tikka/.test(
+    /pho|ramen|udon|soup|jjigae|tom-yum|miso|minestrone|chowder|pozole|khao-soi|canh|hu-tieu|congee|bun-bo|curry|massaman|tagine|feijoada|dal|chana|butter-chicken|tikka|stew|broth|goulash/.test(
       hay,
     )
   ) {
     return 'soup';
   }
-  if (/pizza|pide|naan|bruschetta|okonomiyaki|banh-xeo|quiche|crepe|pancake|frittata/.test(hay)) {
+  if (/pasta|spaghetti|fettuccine|penne|lasagna|macaroni|carbonara|bolognese|alfredo|ravioli|gnocchi|pad-thai|lo-mein|chow-mein/.test(hay)) {
+    return 'pasta';
+  }
+  if (/rice|com-|cơm|biryani|paella|risotto|pilaf|poke|bibimbap|gyudon|donburi|fried-rice|sushi/.test(hay)) {
+    return 'rice_bowl';
+  }
+  if (/salad|slaw|coleslaw|caesar|goi-|gỏi|tabbouleh|fattoush/.test(hay)) {
+    return 'salad';
+  }
+  if (/cake|pie|tart|brownie|cookie|cheesecake|tiramisu|muffin|cupcake|pudding|mousse|dessert|flan|pastry|waffle|donut|doughnut|churro|sweet/.test(hay)) {
+    return 'cake_dessert';
+  }
+  if (/steak|ribeye|sirloin|salmon|fillet|chop|roast|grill|bbq|cutlet|schnitzel|teriyaki|duck|lamb|brisket/.test(hay)) {
+    return 'steak_grill';
+  }
+  if (/pizza|pide|naan|bruschetta|okonomiyaki|banh-xeo|quiche|crepe|pancake|frittata|flatbread|tortilla/.test(hay)) {
     return 'pizza';
   }
-  if (/burger|banh-mi|taco|quesadilla|sandwich|sando|shawarma|croque|carnitas/.test(hay)) {
+  if (/burger|banh-mi|taco|quesadilla|sandwich|sando|shawarma|croque|carnitas|hot-dog|wrap|sub/.test(hay)) {
     return 'burger';
   }
   return 'plate';
@@ -853,6 +878,227 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
       topBun.position.y = yCursor - 0.04;
       dishGroup.add(topBun);
       disposableGeos.push(topBunGeo);
+    } else if (archetype === 'pasta') {
+      // Deep pasta plate with coiled 3D noodle nest & sauce glaze
+      const pastaPlatePts = [
+        new THREE.Vector2(0.01, 0),
+        new THREE.Vector2(0.88, 0),
+        new THREE.Vector2(1.42, 0.24),
+        new THREE.Vector2(1.48, 0.30),
+        new THREE.Vector2(1.36, 0.31),
+        new THREE.Vector2(0.84, 0.11),
+        new THREE.Vector2(0.01, 0.09),
+      ];
+      const plateGeo = new THREE.LatheGeometry(pastaPlatePts, 56);
+      const plate = new THREE.Mesh(plateGeo, makeMat('#FAF6EE', { roughness: 0.18 }));
+      dishGroup.add(plate);
+      disposableGeos.push(plateGeo);
+
+      const pastaNestGeo = new THREE.TorusKnotGeometry(0.46, 0.065, 90, 14, 3, 5);
+      const pastaNest = new THREE.Mesh(pastaNestGeo, makeMat('#F2D488', { roughness: 0.42 }));
+      pastaNest.scale.set(1.15, 0.46, 1.15);
+      pastaNest.position.y = 0.32;
+      dishGroup.add(pastaNest);
+      disposableGeos.push(pastaNestGeo);
+
+      if (brothPart) {
+        const sauceGeo = new THREE.CylinderGeometry(0.76, 0.85, 0.06, 48);
+        const sauce = new THREE.Mesh(
+          sauceGeo,
+          makeMat(brothPart.colorHex, { roughness: 0.22, transparent: true, opacity: 0.88 }),
+        );
+        sauce.position.y = 0.26;
+        dishGroup.add(sauce);
+        disposableGeos.push(sauceGeo);
+        registerPart(brothPart.id, sauce, new THREE.Vector3(-0.7, 0.2, 0.45));
+      }
+
+      solidParts.forEach((p, idx) => {
+        const cluster = new THREE.Group();
+        const a = (idx / Math.max(1, solidParts.length)) * Math.PI * 2;
+        const d = idx === 0 ? 0.15 : 0.62;
+        cluster.position.set(Math.cos(a) * d, 0.42, Math.sin(a) * d);
+        const g = new THREE.SphereGeometry(0.16, 18, 14);
+        const m = new THREE.Mesh(g, makeMat(p.colorHex, { roughness: 0.36 }));
+        m.scale.set(1.2, 0.8, 1.0);
+        cluster.add(m);
+        disposableGeos.push(g);
+        dishGroup.add(cluster);
+        registerPart(p.id, cluster, new THREE.Vector3(0, 0.22, 0));
+      });
+    } else if (archetype === 'rice_bowl') {
+      // Glazed rice bowl with fluffy rice dome and fanned toppings
+      const bowlPts = [
+        new THREE.Vector2(0.01, 0),
+        new THREE.Vector2(0.68, 0),
+        new THREE.Vector2(1.25, 0.46),
+        new THREE.Vector2(1.36, 0.86),
+        new THREE.Vector2(1.26, 0.86),
+        new THREE.Vector2(0.68, 0.18),
+        new THREE.Vector2(0.01, 0.15),
+      ];
+      const bowlGeo = new THREE.LatheGeometry(bowlPts, 56);
+      const bowl = new THREE.Mesh(bowlGeo, makeMat('#2F3C4F', { roughness: 0.25 }));
+      dishGroup.add(bowl);
+      disposableGeos.push(bowlGeo);
+
+      const riceTex = createBreadTexture('#FBF7EC');
+      disposableTexs.push(riceTex);
+      const riceGeo = new THREE.SphereGeometry(1.12, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.55);
+      const rice = new THREE.Mesh(riceGeo, makeMat('#FFFFFF', { map: riceTex, roughness: 0.72 }));
+      rice.scale.set(1, 0.42, 1);
+      rice.position.y = 0.52;
+      dishGroup.add(rice);
+      disposableGeos.push(riceGeo);
+
+      if (brothPart) {
+        const drizzleGeo = new THREE.TorusGeometry(0.45, 0.045, 10, 40);
+        const drizzle = new THREE.Mesh(drizzleGeo, makeMat(brothPart.colorHex, { roughness: 0.22 }));
+        drizzle.rotation.x = Math.PI / 2;
+        drizzle.position.y = 0.96;
+        dishGroup.add(drizzle);
+        disposableGeos.push(drizzleGeo);
+        registerPart(brothPart.id, drizzle, new THREE.Vector3(-0.68, 0.22, 0.42));
+      }
+
+      solidParts.forEach((p, idx) => {
+        const cluster = new THREE.Group();
+        const a = (idx / Math.max(1, solidParts.length)) * Math.PI * 2;
+        const d = idx === 0 ? 0.15 : 0.64;
+        cluster.position.set(Math.cos(a) * d, 0.92, Math.sin(a) * d);
+        const g = new THREE.BoxGeometry(0.32, 0.14, 0.24);
+        const m = new THREE.Mesh(g, makeMat(p.colorHex, { roughness: 0.42 }));
+        m.rotation.y = a;
+        cluster.add(m);
+        disposableGeos.push(g);
+        dishGroup.add(cluster);
+        registerPart(p.id, cluster, new THREE.Vector3(0, 0.22, 0));
+      });
+    } else if (archetype === 'salad') {
+      // Glass salad bowl with layered leafy greens and crisp toppings
+      const glassPts = [
+        new THREE.Vector2(0.01, 0),
+        new THREE.Vector2(0.75, 0),
+        new THREE.Vector2(1.32, 0.48),
+        new THREE.Vector2(1.44, 0.88),
+        new THREE.Vector2(1.38, 0.88),
+        new THREE.Vector2(0.72, 0.14),
+        new THREE.Vector2(0.01, 0.12),
+      ];
+      const bowlGeo = new THREE.LatheGeometry(glassPts, 56);
+      const bowl = new THREE.Mesh(
+        bowlGeo,
+        makeMat('#E6F3EE', { roughness: 0.12, transparent: true, opacity: 0.45 }),
+      );
+      dishGroup.add(bowl);
+      disposableGeos.push(bowlGeo);
+
+      if (brothPart) {
+        const dressGeo = new THREE.CylinderGeometry(0.72, 0.68, 0.08, 36);
+        const dress = new THREE.Mesh(dressGeo, makeMat(brothPart.colorHex, { roughness: 0.18, transparent: true, opacity: 0.8 }));
+        dress.position.y = 0.22;
+        dishGroup.add(dress);
+        disposableGeos.push(dressGeo);
+        registerPart(brothPart.id, dress, new THREE.Vector3(-0.72, 0.2, 0.4));
+      }
+
+      solidParts.forEach((p, idx) => {
+        const cluster = new THREE.Group();
+        const a = (idx / Math.max(1, solidParts.length)) * Math.PI * 2;
+        const d = idx === 0 ? 0.1 : 0.68;
+        cluster.position.set(Math.cos(a) * d, 0.56 + (idx % 2) * 0.12, Math.sin(a) * d);
+        const leafGeo = new THREE.SphereGeometry(0.28, 16, 12);
+        for (let k = 0; k < 3; k++) {
+          const leaf = new THREE.Mesh(leafGeo, makeMat(p.colorHex, { roughness: 0.55 }));
+          leaf.scale.set(1.25, 0.28, 0.85);
+          leaf.rotation.set(0.25 * k, a + k * 0.9, 0.18);
+          leaf.position.set(Math.cos(k * 2.1) * 0.15, k * 0.05, Math.sin(k * 2.1) * 0.15);
+          cluster.add(leaf);
+        }
+        disposableGeos.push(leafGeo);
+        dishGroup.add(cluster);
+        registerPart(p.id, cluster, new THREE.Vector3(0, 0.22, 0));
+      });
+    } else if (archetype === 'cake_dessert') {
+      // Dessert pedestal plate with multi-tier cake/tart & glossy glaze
+      const standGeo = new THREE.CylinderGeometry(1.38, 1.38, 0.08, 56);
+      const stand = new THREE.Mesh(standGeo, makeMat('#FAF7F2', { roughness: 0.18 }));
+      stand.position.y = 0.04;
+      dishGroup.add(stand);
+      disposableGeos.push(standGeo);
+
+      const cakeTex = createBreadTexture('#E3B274');
+      disposableTexs.push(cakeTex);
+      const baseTierGeo = new THREE.CylinderGeometry(0.95, 0.98, 0.52, 48);
+      const baseTier = new THREE.Mesh(baseTierGeo, makeMat('#FFFFFF', { map: cakeTex, roughness: 0.62 }));
+      baseTier.position.y = 0.34;
+      dishGroup.add(baseTier);
+      disposableGeos.push(baseTierGeo);
+
+      if (brothPart) {
+        const glazeGeo = new THREE.CylinderGeometry(0.97, 0.97, 0.12, 48);
+        const glaze = new THREE.Mesh(glazeGeo, makeMat(brothPart.colorHex, { roughness: 0.16, metalness: 0.05 }));
+        glaze.position.y = 0.64;
+        dishGroup.add(glaze);
+        disposableGeos.push(glazeGeo);
+        registerPart(brothPart.id, glaze, new THREE.Vector3(-0.78, 0.22, 0.38));
+      }
+
+      solidParts.forEach((p, idx) => {
+        const cluster = new THREE.Group();
+        const a = (idx / Math.max(1, solidParts.length)) * Math.PI * 2;
+        const d = idx === 0 ? 0.0 : 0.56;
+        cluster.position.set(Math.cos(a) * d, 0.78, Math.sin(a) * d);
+        const topGeo = new THREE.SphereGeometry(idx === 0 ? 0.24 : 0.14, 20, 14);
+        const top = new THREE.Mesh(topGeo, makeMat(p.colorHex, { roughness: 0.3 }));
+        top.scale.set(1.1, 0.85, 1.1);
+        cluster.add(top);
+        disposableGeos.push(topGeo);
+        dishGroup.add(cluster);
+        registerPart(p.id, cluster, new THREE.Vector3(0, 0.22, 0));
+      });
+    } else if (archetype === 'steak_grill') {
+      // Wooden carving board with seared steak/fillet & roasted sides
+      const boardGeo = new THREE.BoxGeometry(2.6, 0.1, 1.85);
+      const boardTex = createBreadTexture('#A57042');
+      disposableTexs.push(boardTex);
+      const board = new THREE.Mesh(boardGeo, makeMat('#FFFFFF', { map: boardTex, roughness: 0.68 }));
+      board.position.y = 0.05;
+      dishGroup.add(board);
+      disposableGeos.push(boardGeo);
+
+      if (brothPart) {
+        const jusGeo = new THREE.CylinderGeometry(0.55, 0.58, 0.03, 32);
+        const jus = new THREE.Mesh(jusGeo, makeMat(brothPart.colorHex, { roughness: 0.16, transparent: true, opacity: 0.88 }));
+        jus.position.set(-0.2, 0.115, 0.15);
+        dishGroup.add(jus);
+        disposableGeos.push(jusGeo);
+        registerPart(brothPart.id, jus, new THREE.Vector3(-0.75, 0.22, 0.35));
+      }
+
+      solidParts.forEach((p, idx) => {
+        const cluster = new THREE.Group();
+        if (idx === 0) {
+          cluster.position.set(-0.18, 0.25, 0.05);
+          const meatTex = createMeatTexture(p.colorHex);
+          disposableTexs.push(meatTex);
+          const steakGeo = new THREE.BoxGeometry(1.05, 0.26, 0.68);
+          const steak = new THREE.Mesh(steakGeo, makeMat('#FFFFFF', { map: meatTex, roughness: 0.4 }));
+          steak.rotation.y = 0.22;
+          cluster.add(steak);
+          disposableGeos.push(steakGeo);
+        } else {
+          const a = ((idx - 1) / Math.max(1, solidParts.length - 1)) * Math.PI * 1.4 - 0.7;
+          cluster.position.set(0.62 + Math.cos(a) * 0.28, 0.22, Math.sin(a) * 0.52);
+          const sideGeo = new THREE.DodecahedronGeometry(0.18, 1);
+          const side = new THREE.Mesh(sideGeo, makeMat(p.colorHex, { roughness: 0.45 }));
+          side.scale.set(1.2, 0.75, 1.0);
+          cluster.add(side);
+          disposableGeos.push(sideGeo);
+        }
+        dishGroup.add(cluster);
+        registerPart(p.id, cluster, new THREE.Vector3(0, 0.24, 0));
+      });
     } else {
       // Ceramic Dinner Plate with generous sculpted food clusters
       const platePoints = [
