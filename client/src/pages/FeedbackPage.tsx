@@ -264,14 +264,14 @@ export function FeedbackPage() {
           </div>
         )}
 
-        <div className="grid-2" style={{ gap: 14, marginBottom: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14, marginBottom: 14 }}>
           <div>
             <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>
               {isVi ? 'Tên của bạn *' : 'Your Name *'}
             </label>
             <input
               type="text"
-              className="input"
+              className="field"
               value={senderName}
               onChange={(e) => setSenderName(e.target.value)}
               placeholder={isVi ? 'Ví dụ: Minh Anh' : 'e.g. Alex Nguyen'}
@@ -285,7 +285,7 @@ export function FeedbackPage() {
             </label>
             <input
               type="email"
-              className="input"
+              className="field"
               value={senderEmail}
               onChange={(e) => setSenderEmail(e.target.value)}
               placeholder="name@example.com"
@@ -305,7 +305,7 @@ export function FeedbackPage() {
           </label>
           <input
             type="text"
-            className="input"
+            className="field"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder={
@@ -322,7 +322,7 @@ export function FeedbackPage() {
         </div>
 
         {tab === 'recipe_suggestion' && (
-          <div className="grid-2" style={{ gap: 14, marginBottom: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14, marginBottom: 14 }}>
             <div>
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>
                 {isVi ? 'Danh mục' : 'Category'}
@@ -362,7 +362,7 @@ export function FeedbackPage() {
                 : 'Detailed Feedback *'}
           </label>
           <textarea
-            className="input"
+            className="field"
             rows={5}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
@@ -376,7 +376,7 @@ export function FeedbackPage() {
                   : 'Tell us what you like, any bug you noticed, or features you want next...'
             }
             required
-            style={{ resize: 'vertical', minHeight: 120 }}
+            style={{ resize: 'vertical', minHeight: 120, height: 'auto', paddingTop: 12, paddingBottom: 12 }}
           />
         </div>
 
@@ -387,7 +387,7 @@ export function FeedbackPage() {
             </label>
             <input
               type="url"
-              className="input"
+              className="field"
               value={referenceUrl}
               onChange={(e) => setReferenceUrl(e.target.value)}
               placeholder="https://..."
