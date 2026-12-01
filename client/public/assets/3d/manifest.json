@@ -1,11 +1,4 @@
 {
   "version": 1,
-  "recipes": {
-    "pho-bo": {
-      "basePath": "/assets/3d/recipes/pho-bo",
-      "metadata": "metadata.json",
-      "model": "model.glb",
-      "thumbnail": "thumbnail.webp"
-    }
-  }
+  "recipes": {}
 }
