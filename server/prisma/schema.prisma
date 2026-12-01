@@ -335,3 +335,27 @@ model Subscriber {
   email     String   @unique
   createdAt DateTime @default(now())
 }
+
+enum FeedbackStatus {
+  NEW
+  REVIEWED
+  APPROVED
+}
+
+model UserFeedback {
+  id           String         @id @default(cuid())
+  type         String
+  senderName   String
+  senderEmail  String?
+  subject      String
+  cuisine      String?
+  category     String?
+  message      String
+  referenceUrl String?
+  status       FeedbackStatus @default(NEW)
+  userId       String?
+  createdAt    DateTime       @default(now())
+
+  @@index([type, status])
+  @@index([createdAt])
+}

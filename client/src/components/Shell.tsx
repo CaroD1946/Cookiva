@@ -16,6 +16,7 @@ import {
   UserPlus,
   Shield,
   Scale,
+  MessageSquarePlus,
 } from 'lucide-react';
 import { FAVORITES_KEY, readJson } from '@/lib/storage';
 import { recipes, getLocalizedRecipe } from '@/lib/data';
@@ -527,6 +528,25 @@ export function Navbar() {
                   </>
                 )}
 
+                {/* Feedback & Recipe Suggestion Link */}
+                <Link
+                  to="/feedback"
+                  className="custom-select-option"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    padding: '9px 12px',
+                    justifyContent: 'flex-start',
+                    borderTop: '1px solid var(--line-light)',
+                    marginTop: 6,
+                    paddingTop: 10,
+                  }}
+                >
+                  <MessageSquarePlus size={15} style={{ color: 'var(--accent)' }} />
+                  <span>{locale === 'vi' ? 'Góp ý & Đề xuất món' : 'Feedback & Suggest'}</span>
+                </Link>
+
                 {/* Measurement Unit Selector */}
                 <div
                   style={{
@@ -738,6 +758,9 @@ export function Footer() {
               </Link>
               <Link to="/register" style={{ transition: 'color var(--t)' }}>
                 {t('footer.joinCookiva')}
+              </Link>
+              <Link to="/feedback" style={{ transition: 'color var(--t)', color: 'var(--accent)', fontWeight: 600 }}>
+                {t('nav.home') === 'Trang chủ' ? 'Góp ý & Đề xuất công thức' : 'Feedback & Suggest Recipe'}
               </Link>
             </div>
           </div>

@@ -18,6 +18,7 @@ import adminRoutes from './routes/admin';
 import articleRoutes from './routes/articles';
 import categoryRoutes from './routes/categories';
 import newsletterRoutes from './routes/newsletter';
+import feedbackRoutes from './routes/feedback';
 import aiRoutes from './routes/ai';
 
 const app = express();
@@ -57,6 +58,7 @@ apiRouter.use('/admin', adminRoutes);
 apiRouter.use('/articles', articleRoutes);
 apiRouter.use('/categories', categoryRoutes);
 apiRouter.use('/newsletter', newsletterRoutes);
+apiRouter.use('/feedback', feedbackRoutes);
 apiRouter.use('/ai', aiRoutes);
 apiRouter.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

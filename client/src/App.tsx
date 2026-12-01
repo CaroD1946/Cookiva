@@ -23,6 +23,7 @@ import { CategoryPage } from './pages/CategoryPage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { SubmitRecipePage } from './pages/SubmitRecipePage';
+import { FeedbackPage } from './pages/FeedbackPage';
 import './index.css';
 
 function App() {
@@ -51,6 +52,7 @@ function App() {
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/articles" element={<ArticlesPage />} />
               <Route path="/articles/:slug" element={<ArticleDetailPage />} />
+              <Route path="/feedback" element={<FeedbackPage />} />
               <Route
                 path="/submit-recipe"
                 element={
