@@ -1,12 +1,7 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Food3DAssetManager } from '@/components/food3d/Food3DAssetManager';
-
-const LazyFood3DViewer = lazy(() =>
-  import('@/components/food3d/Food3DViewer').then((m) => ({ default: m.Food3DViewer })),
-);
 import {
   RotateCcw,
   Sparkles,
@@ -15,10 +10,6 @@ import {
   Layers,
   MousePointerClick,
   RotateCw,
-  Eye,
-  EyeOff,
-  Focus,
-  Maximize2,
 } from 'lucide-react';
 import { recipes, type Recipe } from '@/lib/data';
 import { useT } from '@/lib/i18n';
@@ -38,20 +29,9 @@ export interface DishPartMeta {
 interface Dish3DViewerProps {
   recipe: Recipe;
   onJumpToSection?: (sectionId: 'ingredients' | 'steps') => void;
-  onFallbackToPhoto?: () => void;
 }
 
-type DishArchetype =
-  | 'soup'
-  | 'drink'
-  | 'pizza'
-  | 'burger'
-  | 'pasta'
-  | 'rice_bowl'
-  | 'salad'
-  | 'cake_dessert'
-  | 'steak_grill'
-  | 'plate';
+type DishArchetype = 'soup' | 'drink' | 'pizza' | 'burger' | 'plate';
 
 interface ScreenPin {
   id: string;
@@ -66,31 +46,16 @@ function detectArchetype(recipe: Recipe): DishArchetype {
   const hay = `${recipe.slug} ${recipe.name} ${recipe.category}`.toLowerCase();
   if (recipe.category === 'Drinks') return 'drink';
   if (
-    /pho|ramen|udon|soup|jjigae|tom-yum|miso|minestrone|chowder|pozole|khao-soi|canh|hu-tieu|congee|bun-bo|curry|massaman|tagine|feijoada|dal|chana|butter-chicken|tikka|stew|broth|goulash/.test(
+    /pho|ramen|udon|soup|jjigae|tom-yum|miso|minestrone|chowder|pozole|khao-soi|canh|hu-tieu|congee|bun-bo|curry|massaman|tagine|feijoada|dal|chana|butter-chicken|tikka/.test(
       hay,
     )
   ) {
     return 'soup';
   }
-  if (/pasta|spaghetti|fettuccine|penne|lasagna|macaroni|carbonara|bolognese|alfredo|ravioli|gnocchi|pad-thai|lo-mein|chow-mein/.test(hay)) {
-    return 'pasta';
-  }
-  if (/rice|com-|cơm|biryani|paella|risotto|pilaf|poke|bibimbap|gyudon|donburi|fried-rice|sushi/.test(hay)) {
-    return 'rice_bowl';
-  }
-  if (/salad|slaw|coleslaw|caesar|goi-|gỏi|tabbouleh|fattoush/.test(hay)) {
-    return 'salad';
-  }
-  if (/cake|pie|tart|brownie|cookie|cheesecake|tiramisu|muffin|cupcake|pudding|mousse|dessert|flan|pastry|waffle|donut|doughnut|churro|sweet/.test(hay)) {
-    return 'cake_dessert';
-  }
-  if (/steak|ribeye|sirloin|salmon|fillet|chop|roast|grill|bbq|cutlet|schnitzel|teriyaki|duck|lamb|brisket/.test(hay)) {
-    return 'steak_grill';
-  }
-  if (/pizza|pide|naan|bruschetta|okonomiyaki|banh-xeo|quiche|crepe|pancake|frittata|flatbread|tortilla/.test(hay)) {
+  if (/pizza|pide|naan|bruschetta|okonomiyaki|banh-xeo|quiche|crepe|pancake|frittata/.test(hay)) {
     return 'pizza';
   }
-  if (/burger|banh-mi|taco|quesadilla|sandwich|sando|shawarma|croque|carnitas|hot-dog|wrap|sub/.test(hay)) {
+  if (/burger|banh-mi|taco|quesadilla|sandwich|sando|shawarma|croque|carnitas/.test(hay)) {
     return 'burger';
   }
   return 'plate';
@@ -298,138 +263,31 @@ function createBreadTexture(baseHex: string): THREE.CanvasTexture {
   return tex;
 }
 
-export function Dish3DViewer(props: Dish3DViewerProps) {
-  const [hasGlb, setHasGlb] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    setHasGlb(null);
-    Food3DAssetManager.getEntry(props.recipe.slug)
-      .then((entry) => {
-        if (active) setHasGlb(Boolean(entry));
-      })
-      .catch(() => {
-        if (active) setHasGlb(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [props.recipe.slug]);
-
-  if (hasGlb === null) {
-    return (
-      <div style={{ height: 360, display: 'grid', placeItems: 'center', color: 'var(--muted)', fontSize: 13 }}>
-        ...
-      </div>
-    );
-  }
-
-  if (hasGlb) {
-    return (
-      <Suspense
-        fallback={
-          <div style={{ height: 360, display: 'grid', placeItems: 'center', color: 'var(--muted)', fontSize: 13 }}>
-            Loading 3D Engine...
-          </div>
-        }
-      >
-        <LazyFood3DViewer
-          recipe={props.recipe}
-          onJumpToSection={props.onJumpToSection}
-          onFallbackToPhoto={props.onFallbackToPhoto}
-        />
-      </Suspense>
-    );
-  }
-
-  return <ProceduralDish3DViewer {...props} />;
-}
-
-function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
+export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
   const { locale } = useT();
   const isVi = locale === 'vi';
   const mountRef = useRef<HTMLDivElement>(null);
 
   const archetype = useMemo(() => detectArchetype(recipe), [recipe]);
-  const [refTintHex, setRefTintHex] = useState<string | null>(null);
-  const parts = useMemo(() => {
-    const base = buildDishParts(recipe, archetype, locale);
-    if (refTintHex) {
-      const broth = base.find((p) => p.id === 'broth-base');
-      if (broth) broth.colorHex = refTintHex;
-    }
-    return base;
-  }, [recipe, archetype, locale, refTintHex]);
+  const parts = useMemo(() => buildDishParts(recipe, archetype, locale), [recipe, archetype, locale]);
 
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(parts[0]?.id ?? null);
   const [autoSpin, setAutoSpin] = useState(false);
-  const [explodeFactor, setExplodeFactor] = useState(0);
-  const [focusMode, setFocusMode] = useState(false);
-  const [hiddenIds, setHiddenIds] = useState<Set<string>>(() => new Set());
-  const [isolatedId, setIsolatedId] = useState<string | null>(null);
   const [resetTick, setResetTick] = useState(0);
   const [pins, setPins] = useState<ScreenPin[]>([]);
 
   const activeId = hoveredId ?? selectedId;
-  // Inspector card tracks selectedId (click) so hovering layer pills never causes layout shift jitter.
-  const activePart = parts.find((p) => p.id === selectedId) ?? parts[0] ?? null;
+  const activePart = parts.find((p) => p.id === activeId) ?? parts[0] ?? null;
 
   const activeIdRef = useRef<string | null>(activeId);
   activeIdRef.current = activeId;
   const autoSpinRef = useRef<boolean>(autoSpin);
   autoSpinRef.current = autoSpin;
-  const explodeRef = useRef<number>(explodeFactor);
-  explodeRef.current = explodeFactor;
-  const focusRef = useRef<boolean>(focusMode);
-  focusRef.current = focusMode;
-  const hiddenRef = useRef<Set<string>>(hiddenIds);
-  hiddenRef.current = hiddenIds;
-  const isolatedRef = useRef<string | null>(isolatedId);
-  isolatedRef.current = isolatedId;
-
-  // Sample dominant warm/food tone from reference photo when CORS permits
-  useEffect(() => {
-    let active = true;
-    setRefTintHex(null);
-    const imgEl = new Image();
-    imgEl.crossOrigin = 'anonymous';
-    imgEl.onload = () => {
-      if (!active) return;
-      try {
-        const c = document.createElement('canvas');
-        c.width = 24;
-        c.height = 24;
-        const ctx = c.getContext('2d');
-        if (!ctx) return;
-        ctx.drawImage(imgEl, 0, 0, 24, 24);
-        const px = ctx.getImageData(4, 4, 16, 16).data;
-        let r = 0, g = 0, b = 0, cnt = 0;
-        for (let i = 0; i < px.length; i += 4) {
-          const lum = (px[i] + px[i + 1] + px[i + 2]) / 3;
-          if (lum > 35 && lum < 235) {
-            r += px[i]; g += px[i + 1]; b += px[i + 2]; cnt++;
-          }
-        }
-        if (cnt > 0) {
-          const hex = `#${[r, g, b].map((v) => Math.round(v / cnt).toString(16).padStart(2, '0')).join('')}`;
-          setRefTintHex(hex);
-        }
-      } catch {
-        // Cross-origin image without CORS headers; keep ingredient-derived palette
-      }
-    };
-    imgEl.src = recipe.image;
-    return () => { active = false; };
-  }, [recipe.image]);
 
   useEffect(() => {
     setSelectedId(parts[0]?.id ?? null);
     setHoveredId(null);
-    setExplodeFactor(0);
-    setFocusMode(false);
-    setHiddenIds(new Set());
-    setIsolatedId(null);
   }, [recipe.slug, parts]);
 
   useEffect(() => {
@@ -501,8 +359,7 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
 
     const interactiveMeshes: THREE.Object3D[] = [];
     const partMap = new Map<string, THREE.Object3D[]>();
-    const basePosMap = new Map<THREE.Object3D, THREE.Vector3>();
-    const explodeVecMap = new Map<THREE.Object3D, THREE.Vector3>();
+    const baseYMap = new Map<THREE.Object3D, number>();
     const pinAnchorMap = new Map<string, THREE.Vector3>();
     const disposableGeos: THREE.BufferGeometry[] = [matGeo];
     const disposableMats: THREE.Material[] = [matMat];
@@ -535,11 +392,7 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
       }
 
       interactiveMeshes.push(obj);
-      basePosMap.set(obj, obj.position.clone());
-      const radial = new THREE.Vector3(obj.position.x, 0, obj.position.z);
-      if (radial.lengthSq() > 0.01) radial.normalize().multiplyScalar(0.45);
-      const yLift = partId === 'broth-base' ? 0.18 : 0.65 + (partMap.size % 4) * 0.18;
-      explodeVecMap.set(obj, new THREE.Vector3(radial.x, yLift, radial.z));
+      baseYMap.set(obj, obj.position.y);
       const arr = partMap.get(partId) || [];
       arr.push(obj);
       partMap.set(partId, arr);
@@ -879,227 +732,6 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
       topBun.position.y = yCursor - 0.04;
       dishGroup.add(topBun);
       disposableGeos.push(topBunGeo);
-    } else if (archetype === 'pasta') {
-      // Deep pasta plate with coiled 3D noodle nest & sauce glaze
-      const pastaPlatePts = [
-        new THREE.Vector2(0.01, 0),
-        new THREE.Vector2(0.88, 0),
-        new THREE.Vector2(1.42, 0.24),
-        new THREE.Vector2(1.48, 0.30),
-        new THREE.Vector2(1.36, 0.31),
-        new THREE.Vector2(0.84, 0.11),
-        new THREE.Vector2(0.01, 0.09),
-      ];
-      const plateGeo = new THREE.LatheGeometry(pastaPlatePts, 56);
-      const plate = new THREE.Mesh(plateGeo, makeMat('#FAF6EE', { roughness: 0.18 }));
-      dishGroup.add(plate);
-      disposableGeos.push(plateGeo);
-
-      const pastaNestGeo = new THREE.TorusKnotGeometry(0.46, 0.065, 90, 14, 3, 5);
-      const pastaNest = new THREE.Mesh(pastaNestGeo, makeMat('#F2D488', { roughness: 0.42 }));
-      pastaNest.scale.set(1.15, 0.46, 1.15);
-      pastaNest.position.y = 0.32;
-      dishGroup.add(pastaNest);
-      disposableGeos.push(pastaNestGeo);
-
-      if (brothPart) {
-        const sauceGeo = new THREE.CylinderGeometry(0.76, 0.85, 0.06, 48);
-        const sauce = new THREE.Mesh(
-          sauceGeo,
-          makeMat(brothPart.colorHex, { roughness: 0.22, transparent: true, opacity: 0.88 }),
-        );
-        sauce.position.y = 0.26;
-        dishGroup.add(sauce);
-        disposableGeos.push(sauceGeo);
-        registerPart(brothPart.id, sauce, new THREE.Vector3(-0.7, 0.2, 0.45));
-      }
-
-      solidParts.forEach((p, idx) => {
-        const cluster = new THREE.Group();
-        const a = (idx / Math.max(1, solidParts.length)) * Math.PI * 2;
-        const d = idx === 0 ? 0.15 : 0.62;
-        cluster.position.set(Math.cos(a) * d, 0.42, Math.sin(a) * d);
-        const g = new THREE.SphereGeometry(0.16, 18, 14);
-        const m = new THREE.Mesh(g, makeMat(p.colorHex, { roughness: 0.36 }));
-        m.scale.set(1.2, 0.8, 1.0);
-        cluster.add(m);
-        disposableGeos.push(g);
-        dishGroup.add(cluster);
-        registerPart(p.id, cluster, new THREE.Vector3(0, 0.22, 0));
-      });
-    } else if (archetype === 'rice_bowl') {
-      // Glazed rice bowl with fluffy rice dome and fanned toppings
-      const bowlPts = [
-        new THREE.Vector2(0.01, 0),
-        new THREE.Vector2(0.68, 0),
-        new THREE.Vector2(1.25, 0.46),
-        new THREE.Vector2(1.36, 0.86),
-        new THREE.Vector2(1.26, 0.86),
-        new THREE.Vector2(0.68, 0.18),
-        new THREE.Vector2(0.01, 0.15),
-      ];
-      const bowlGeo = new THREE.LatheGeometry(bowlPts, 56);
-      const bowl = new THREE.Mesh(bowlGeo, makeMat('#2F3C4F', { roughness: 0.25 }));
-      dishGroup.add(bowl);
-      disposableGeos.push(bowlGeo);
-
-      const riceTex = createBreadTexture('#FBF7EC');
-      disposableTexs.push(riceTex);
-      const riceGeo = new THREE.SphereGeometry(1.12, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.55);
-      const rice = new THREE.Mesh(riceGeo, makeMat('#FFFFFF', { map: riceTex, roughness: 0.72 }));
-      rice.scale.set(1, 0.42, 1);
-      rice.position.y = 0.52;
-      dishGroup.add(rice);
-      disposableGeos.push(riceGeo);
-
-      if (brothPart) {
-        const drizzleGeo = new THREE.TorusGeometry(0.45, 0.045, 10, 40);
-        const drizzle = new THREE.Mesh(drizzleGeo, makeMat(brothPart.colorHex, { roughness: 0.22 }));
-        drizzle.rotation.x = Math.PI / 2;
-        drizzle.position.y = 0.96;
-        dishGroup.add(drizzle);
-        disposableGeos.push(drizzleGeo);
-        registerPart(brothPart.id, drizzle, new THREE.Vector3(-0.68, 0.22, 0.42));
-      }
-
-      solidParts.forEach((p, idx) => {
-        const cluster = new THREE.Group();
-        const a = (idx / Math.max(1, solidParts.length)) * Math.PI * 2;
-        const d = idx === 0 ? 0.15 : 0.64;
-        cluster.position.set(Math.cos(a) * d, 0.92, Math.sin(a) * d);
-        const g = new THREE.BoxGeometry(0.32, 0.14, 0.24);
-        const m = new THREE.Mesh(g, makeMat(p.colorHex, { roughness: 0.42 }));
-        m.rotation.y = a;
-        cluster.add(m);
-        disposableGeos.push(g);
-        dishGroup.add(cluster);
-        registerPart(p.id, cluster, new THREE.Vector3(0, 0.22, 0));
-      });
-    } else if (archetype === 'salad') {
-      // Glass salad bowl with layered leafy greens and crisp toppings
-      const glassPts = [
-        new THREE.Vector2(0.01, 0),
-        new THREE.Vector2(0.75, 0),
-        new THREE.Vector2(1.32, 0.48),
-        new THREE.Vector2(1.44, 0.88),
-        new THREE.Vector2(1.38, 0.88),
-        new THREE.Vector2(0.72, 0.14),
-        new THREE.Vector2(0.01, 0.12),
-      ];
-      const bowlGeo = new THREE.LatheGeometry(glassPts, 56);
-      const bowl = new THREE.Mesh(
-        bowlGeo,
-        makeMat('#E6F3EE', { roughness: 0.12, transparent: true, opacity: 0.45 }),
-      );
-      dishGroup.add(bowl);
-      disposableGeos.push(bowlGeo);
-
-      if (brothPart) {
-        const dressGeo = new THREE.CylinderGeometry(0.72, 0.68, 0.08, 36);
-        const dress = new THREE.Mesh(dressGeo, makeMat(brothPart.colorHex, { roughness: 0.18, transparent: true, opacity: 0.8 }));
-        dress.position.y = 0.22;
-        dishGroup.add(dress);
-        disposableGeos.push(dressGeo);
-        registerPart(brothPart.id, dress, new THREE.Vector3(-0.72, 0.2, 0.4));
-      }
-
-      solidParts.forEach((p, idx) => {
-        const cluster = new THREE.Group();
-        const a = (idx / Math.max(1, solidParts.length)) * Math.PI * 2;
-        const d = idx === 0 ? 0.1 : 0.68;
-        cluster.position.set(Math.cos(a) * d, 0.56 + (idx % 2) * 0.12, Math.sin(a) * d);
-        const leafGeo = new THREE.SphereGeometry(0.28, 16, 12);
-        for (let k = 0; k < 3; k++) {
-          const leaf = new THREE.Mesh(leafGeo, makeMat(p.colorHex, { roughness: 0.55 }));
-          leaf.scale.set(1.25, 0.28, 0.85);
-          leaf.rotation.set(0.25 * k, a + k * 0.9, 0.18);
-          leaf.position.set(Math.cos(k * 2.1) * 0.15, k * 0.05, Math.sin(k * 2.1) * 0.15);
-          cluster.add(leaf);
-        }
-        disposableGeos.push(leafGeo);
-        dishGroup.add(cluster);
-        registerPart(p.id, cluster, new THREE.Vector3(0, 0.22, 0));
-      });
-    } else if (archetype === 'cake_dessert') {
-      // Dessert pedestal plate with multi-tier cake/tart & glossy glaze
-      const standGeo = new THREE.CylinderGeometry(1.38, 1.38, 0.08, 56);
-      const stand = new THREE.Mesh(standGeo, makeMat('#FAF7F2', { roughness: 0.18 }));
-      stand.position.y = 0.04;
-      dishGroup.add(stand);
-      disposableGeos.push(standGeo);
-
-      const cakeTex = createBreadTexture('#E3B274');
-      disposableTexs.push(cakeTex);
-      const baseTierGeo = new THREE.CylinderGeometry(0.95, 0.98, 0.52, 48);
-      const baseTier = new THREE.Mesh(baseTierGeo, makeMat('#FFFFFF', { map: cakeTex, roughness: 0.62 }));
-      baseTier.position.y = 0.34;
-      dishGroup.add(baseTier);
-      disposableGeos.push(baseTierGeo);
-
-      if (brothPart) {
-        const glazeGeo = new THREE.CylinderGeometry(0.97, 0.97, 0.12, 48);
-        const glaze = new THREE.Mesh(glazeGeo, makeMat(brothPart.colorHex, { roughness: 0.16, metalness: 0.05 }));
-        glaze.position.y = 0.64;
-        dishGroup.add(glaze);
-        disposableGeos.push(glazeGeo);
-        registerPart(brothPart.id, glaze, new THREE.Vector3(-0.78, 0.22, 0.38));
-      }
-
-      solidParts.forEach((p, idx) => {
-        const cluster = new THREE.Group();
-        const a = (idx / Math.max(1, solidParts.length)) * Math.PI * 2;
-        const d = idx === 0 ? 0.0 : 0.56;
-        cluster.position.set(Math.cos(a) * d, 0.78, Math.sin(a) * d);
-        const topGeo = new THREE.SphereGeometry(idx === 0 ? 0.24 : 0.14, 20, 14);
-        const top = new THREE.Mesh(topGeo, makeMat(p.colorHex, { roughness: 0.3 }));
-        top.scale.set(1.1, 0.85, 1.1);
-        cluster.add(top);
-        disposableGeos.push(topGeo);
-        dishGroup.add(cluster);
-        registerPart(p.id, cluster, new THREE.Vector3(0, 0.22, 0));
-      });
-    } else if (archetype === 'steak_grill') {
-      // Wooden carving board with seared steak/fillet & roasted sides
-      const boardGeo = new THREE.BoxGeometry(2.6, 0.1, 1.85);
-      const boardTex = createBreadTexture('#A57042');
-      disposableTexs.push(boardTex);
-      const board = new THREE.Mesh(boardGeo, makeMat('#FFFFFF', { map: boardTex, roughness: 0.68 }));
-      board.position.y = 0.05;
-      dishGroup.add(board);
-      disposableGeos.push(boardGeo);
-
-      if (brothPart) {
-        const jusGeo = new THREE.CylinderGeometry(0.55, 0.58, 0.03, 32);
-        const jus = new THREE.Mesh(jusGeo, makeMat(brothPart.colorHex, { roughness: 0.16, transparent: true, opacity: 0.88 }));
-        jus.position.set(-0.2, 0.115, 0.15);
-        dishGroup.add(jus);
-        disposableGeos.push(jusGeo);
-        registerPart(brothPart.id, jus, new THREE.Vector3(-0.75, 0.22, 0.35));
-      }
-
-      solidParts.forEach((p, idx) => {
-        const cluster = new THREE.Group();
-        if (idx === 0) {
-          cluster.position.set(-0.18, 0.25, 0.05);
-          const meatTex = createMeatTexture(p.colorHex);
-          disposableTexs.push(meatTex);
-          const steakGeo = new THREE.BoxGeometry(1.05, 0.26, 0.68);
-          const steak = new THREE.Mesh(steakGeo, makeMat('#FFFFFF', { map: meatTex, roughness: 0.4 }));
-          steak.rotation.y = 0.22;
-          cluster.add(steak);
-          disposableGeos.push(steakGeo);
-        } else {
-          const a = ((idx - 1) / Math.max(1, solidParts.length - 1)) * Math.PI * 1.4 - 0.7;
-          cluster.position.set(0.62 + Math.cos(a) * 0.28, 0.22, Math.sin(a) * 0.52);
-          const sideGeo = new THREE.DodecahedronGeometry(0.18, 1);
-          const side = new THREE.Mesh(sideGeo, makeMat(p.colorHex, { roughness: 0.45 }));
-          side.scale.set(1.2, 0.75, 1.0);
-          cluster.add(side);
-          disposableGeos.push(sideGeo);
-        }
-        dishGroup.add(cluster);
-        registerPart(p.id, cluster, new THREE.Vector3(0, 0.24, 0));
-      });
     } else {
       // Ceramic Dinner Plate with generous sculpted food clusters
       const platePoints = [
@@ -1221,36 +853,22 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
     let rafId = 0;
     const clock = new THREE.Clock();
     const projVec = new THREE.Vector3();
-    const targetPosVec = new THREE.Vector3();
     let frameCount = 0;
-    let curExplode = 0;
 
     function animate() {
       rafId = requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
       const curActive = activeIdRef.current;
-      const curIsolated = isolatedRef.current;
-      const curHidden = hiddenRef.current;
-      const curFocus = focusRef.current;
-      curExplode += (explodeRef.current - curExplode) * 0.14;
       controls.autoRotate = autoSpinRef.current;
       controls.autoRotateSpeed = 0.8;
 
       partMap.forEach((objs, pid) => {
         const isHighlighted = pid === curActive;
-        const isVisible = curIsolated ? pid === curIsolated : !curHidden.has(pid);
-        const isDimmed = Boolean(curFocus && curActive && pid !== curActive);
         objs.forEach((obj) => {
-          obj.visible = isVisible;
-          const basePos = basePosMap.get(obj);
-          const expVec = explodeVecMap.get(obj);
-          if (basePos) {
-            targetPosVec.copy(basePos);
-            if (expVec) targetPosVec.addScaledVector(expVec, curExplode);
-            const lift = pid === 'broth-base' ? 0.03 : 0.14;
-            if (isHighlighted) targetPosVec.y += lift + Math.sin(elapsed * 3.2) * 0.015;
-            obj.position.lerp(targetPosVec, 0.16);
-          }
+          const baseY = baseYMap.get(obj) ?? 0;
+          const lift = pid === 'broth-base' ? 0.03 : 0.14;
+          const targetY = isHighlighted ? baseY + lift + Math.sin(elapsed * 3.2) * 0.015 : baseY;
+          obj.position.y += (targetY - obj.position.y) * 0.16;
 
           obj.traverse((child) => {
             const mesh = child as THREE.Mesh;
@@ -1259,17 +877,6 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
               if ('emissive' in mat) {
                 mat.emissive.set(isHighlighted ? '#D94F35' : '#000000');
                 mat.emissiveIntensity = isHighlighted ? 0.34 : 0;
-              }
-              if (mat.userData.origOpacity === undefined) {
-                mat.userData.origOpacity = mat.opacity;
-                mat.userData.origTransparent = mat.transparent;
-              }
-              if (isDimmed) {
-                mat.transparent = true;
-                mat.opacity = Math.min(mat.userData.origOpacity, 0.28);
-              } else {
-                mat.transparent = mat.userData.origTransparent;
-                mat.opacity = mat.userData.origOpacity;
               }
             }
           });
@@ -1370,21 +977,6 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
 
         <button
           type="button"
-          onClick={() => setFocusMode((f) => !f)}
-          title={isVi ? 'Tập trung vào nguyên liệu đang chọn' : 'Focus selected ingredient'}
-          className="icon-btn"
-          style={{
-            width: 34,
-            height: 34,
-            borderColor: focusMode ? 'var(--accent)' : 'var(--line)',
-            color: focusMode ? 'var(--accent)' : 'var(--ink)',
-          }}
-        >
-          <Focus size={15} />
-        </button>
-
-        <button
-          type="button"
           onClick={() => setAutoSpin((s) => !s)}
           title={isVi ? 'Bật/tắt tự xoay' : 'Toggle auto-rotate'}
           className="icon-btn"
@@ -1400,14 +992,7 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
 
         <button
           type="button"
-          onClick={() => {
-            setExplodeFactor(0);
-            setFocusMode(false);
-            setHiddenIds(new Set());
-            setIsolatedId(null);
-            setAutoSpin(false);
-            setResetTick((t) => t + 1);
-          }}
+          onClick={() => setResetTick((t) => t + 1)}
           title={isVi ? 'Đặt lại góc nhìn 3D' : 'Reset 3D camera'}
           className="icon-btn"
           style={{ width: 34, height: 34 }}
@@ -1418,7 +1003,7 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
 
       {/* 3D Canvas + Floating Projected Hotspot Pins */}
       <div style={{ position: 'relative', width: '100%', height: 350, flexShrink: 0 }}>
-        <div ref={mountRef} style={{ width: '100%', height: '100%', touchAction: 'none' }} />
+        <div ref={mountRef} style={{ width: '100%', height: '100%' }} />
 
         {/* Projected 2D Hotspot Labels over 3D Ingredients */}
         <div
@@ -1621,80 +1206,7 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
         </div>
       )}
 
-        {/* Exploded View & Isolate Controls */}
-      <div
-        style={{
-          margin: '0 14px 10px',
-          padding: '10px 12px',
-          borderRadius: 'var(--radius)',
-          backgroundColor: 'var(--paper-warm)',
-          border: '1px solid var(--line)',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          gap: 10,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: '1 1 170px' }}>
-          <Maximize2 size={14} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-          <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink)', whiteSpace: 'nowrap' }}>
-            {isVi ? 'Tách lớp:' : 'Explode:'}
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={Math.round(explodeFactor * 100)}
-            onChange={(e) => setExplodeFactor(Number(e.target.value) / 100)}
-            aria-label={isVi ? 'Khoảng cách tách nguyên liệu' : 'Exploded view distance'}
-            style={{ width: '100%', accentColor: 'var(--accent)' }}
-          />
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            onClick={() => setExplodeFactor((v) => (v > 0.2 ? 0 : 1))}
-            style={{
-              fontSize: 12,
-              fontWeight: 600,
-              padding: '4px 10px',
-              borderRadius: 'var(--radius-full)',
-              border: '1px solid var(--line)',
-              backgroundColor: explodeFactor > 0.2 ? 'var(--accent)' : 'var(--paper)',
-              color: explodeFactor > 0.2 ? '#FFFFFF' : 'var(--ink)',
-            }}
-          >
-            {explodeFactor > 0.2 ? (isVi ? 'Ghép lại' : 'Assemble') : isVi ? 'Tách nguyên liệu' : 'Explode'}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (!activePart) return;
-              if (isolatedId === activePart.id) setIsolatedId(null);
-              else {
-                setIsolatedId(activePart.id);
-                setHiddenIds(new Set());
-              }
-            }}
-            disabled={!activePart}
-            style={{
-              fontSize: 12,
-              fontWeight: 600,
-              padding: '4px 10px',
-              borderRadius: 'var(--radius-full)',
-              border: '1px solid var(--line)',
-              backgroundColor: isolatedId ? 'var(--accent-soft)' : 'var(--paper)',
-              color: isolatedId ? 'var(--accent)' : 'var(--ink)',
-            }}
-          >
-            {isolatedId ? (isVi ? 'Hiện tất cả' : 'Show All') : isVi ? 'Chỉ xem món này' : 'Isolate'}
-          </button>
-        </div>
-      </div>
-
-      {/* Quick Select Pills with Hide/Show */}
+      {/* Quick Select Pills */}
       <div
         style={{
           padding: '0 14px 14px',
@@ -1721,51 +1233,26 @@ function ProceduralDish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) 
         </span>
         {parts.map((p) => {
           const active = p.id === activeId;
-          const isHidden = isolatedId ? isolatedId !== p.id : hiddenIds.has(p.id);
           return (
-            <div
+            <button
               key={p.id}
+              type="button"
+              onMouseEnter={() => setHoveredId(p.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setSelectedId(p.id)}
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
+                fontSize: 12,
+                fontWeight: active ? 700 : 500,
+                padding: '4px 10px',
                 borderRadius: 'var(--radius-full)',
                 border: `1px solid ${active ? 'var(--accent)' : 'var(--line)'}`,
                 backgroundColor: active ? 'var(--accent-soft)' : 'var(--paper)',
-                opacity: isHidden ? 0.5 : 1,
-                overflow: 'hidden',
+                color: active ? 'var(--accent)' : 'var(--ink)',
+                transition: 'all 0.15s ease',
               }}
             >
-              <button
-                type="button"
-                onMouseEnter={() => setHoveredId(p.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                onClick={() => setSelectedId(p.id)}
-                style={{
-                  fontSize: 12,
-                  fontWeight: active ? 700 : 500,
-                  padding: '4px 8px 4px 10px',
-                  color: active ? 'var(--accent)' : 'var(--ink)',
-                }}
-              >
-                {p.title}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsolatedId(null);
-                  setHiddenIds((prev) => {
-                    const next = new Set(prev);
-                    if (next.has(p.id)) next.delete(p.id);
-                    else next.add(p.id);
-                    return next;
-                  });
-                }}
-                title={isHidden ? (isVi ? 'Hiện thành phần' : 'Show layer') : isVi ? 'Ẩn thành phần' : 'Hide layer'}
-                style={{ padding: '4px 8px 4px 4px', color: 'var(--muted)', display: 'inline-flex', alignItems: 'center' }}
-              >
-                {isHidden ? <EyeOff size={12} /> : <Eye size={12} />}
-              </button>
-            </div>
+              {p.title}
+            </button>
           );
         })}
       </div>
