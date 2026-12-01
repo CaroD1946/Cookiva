@@ -26,6 +26,7 @@ export function CookingMode({ recipe: rawRecipe }: { recipe: Recipe }) {
   const [seconds, setSeconds] = useState(currentStep.duration * 60);
   const [timerRunning, setTimerRunning] = useState(false);
   const [timerDone, setTimerDone] = useState(false);
+  const [manualTimer, setManualTimer] = useState(false);
   const [finished, setFinished] = useState(false);
 
   // Synchronize timer on step change
@@ -33,6 +34,7 @@ export function CookingMode({ recipe: rawRecipe }: { recipe: Recipe }) {
     setSeconds(currentStep.duration * 60);
     setTimerRunning(false);
     setTimerDone(false);
+    setManualTimer(false);
   }, [stepIndex, currentStep.duration]);
 
   // Timer tick
@@ -227,7 +229,8 @@ export function CookingMode({ recipe: rawRecipe }: { recipe: Recipe }) {
           )}
         </div>
 
-        {/* Timer Module */}
+        {/* Timer Module (shown only when step requires timing or user opts in) */}
+        {currentStep.duration > 0 || manualTimer ? (
         <div
           style={{
             backgroundColor: timerDone ? 'var(--accent-soft)' : 'var(--paper-soft)',
@@ -313,6 +316,40 @@ export function CookingMode({ recipe: rawRecipe }: { recipe: Recipe }) {
             </button>
           </div>
         </div>
+        ) : (
+          <div
+            style={{
+              backgroundColor: 'var(--paper-soft)',
+              border: '1px dashed var(--line)',
+              borderRadius: 'var(--radius)',
+              padding: '14px 18px',
+              margin: '20px 0',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              flexWrap: 'wrap',
+            }}
+          >
+            <span style={{ fontSize: 13.5, color: 'var(--muted)', fontWeight: 500 }}>
+              {locale === 'vi'
+                ? 'Bước thao tác trực tiếp — không cần hẹn giờ, làm xong hãy chuyển bước tiếp theo.'
+                : 'Active step — no timer required. Continue when ready.'}
+            </span>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => {
+                setManualTimer(true);
+                setSeconds(60);
+              }}
+              style={{ fontSize: 12, padding: '6px 12px', height: 'auto' }}
+            >
+              <Clock size={13} />
+              <span>{locale === 'vi' ? '+ Bật hẹn giờ 1 phút' : '+ Add 1m timer'}</span>
+            </button>
+          </div>
+        )}
 
         {/* Bottom Floating Step Navigation */}
         <div

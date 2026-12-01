@@ -554,6 +554,50 @@ export function RecipeDetailView({ recipe: initialRecipe, relatedRecipes }: Reci
             </div>
           </div>
 
+          {/* Detailed Mise en Place (Preparation Checklist) */}
+          {(() => {
+            const stepsText = r.steps.map((s) => s.instruction.toLowerCase()).join(' ');
+            const tools: string[] = [];
+            if (/oven|bake|roast|lò nướng|nướng/.test(stepsText)) tools.push(isVi ? 'Lò nướng & khay nướng' : 'Oven & baking tray');
+            if (/pan|skillet|fry|sauté|sear|chảo/.test(stepsText)) tools.push(isVi ? 'Chảo chống dính / chảo gang' : 'Skillet / frying pan');
+            if (/pot|simmer|boil|saucepan|nồi|hầm|luộc/.test(stepsText)) tools.push(isVi ? 'Nồi nấu' : 'Pot / saucepan');
+            if (/bowl|whisk|mix|tô|âu trộn/.test(stepsText)) tools.push(isVi ? 'Tô trộn & phới lồng' : 'Mixing bowl & whisk');
+            if (/blender|food processor|máy xay/.test(stepsText)) tools.push(isVi ? 'Máy xay' : 'Blender / processor');
+            if (tools.length === 0) tools.push(isVi ? 'Dao, thớt & dụng cụ bếp cơ bản' : 'Knife, cutting board & basic cookware');
+
+            return (
+              <div
+                style={{
+                  marginBottom: 20,
+                  padding: '14px 16px',
+                  borderRadius: 'var(--radius)',
+                  backgroundColor: 'var(--paper-warm)',
+                  border: '1px solid var(--line)',
+                  borderLeft: '4px solid var(--gold)',
+                }}
+              >
+                <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--gold)', marginBottom: 8 }}>
+                  {isVi ? 'Chuẩn bị trước khi nấu (Mise en place)' : 'Before You Cook (Mise en Place)'}
+                </div>
+                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, lineHeight: 1.6, color: 'var(--ink-light)' }}>
+                  <li>
+                    {isVi
+                      ? `Rửa sạch, sơ chế và cân đong sẵn ${r.ingredients.length} nguyên liệu cho ${r.servings} khẩu phần.`
+                      : `Wash, prep, and measure all ${r.ingredients.length} ingredients for ${r.servings} servings beforehand.`}
+                  </li>
+                  <li>
+                    {isVi ? `Dụng cụ cần dùng: ${tools.join(', ')}.` : `Suggested cookware: ${tools.join(', ')}.`}
+                  </li>
+                  {r.chefTip && (
+                    <li>
+                      {isVi ? `Lưu ý kỹ thuật: ${r.chefTip}` : `Key technique: ${r.chefTip}`}
+                    </li>
+                  )}
+                </ul>
+              </div>
+            );
+          })()}
+
           <div className="steps">
             {r.steps.map((s, i) => {
               const phaseLabel =
@@ -606,18 +650,33 @@ export function RecipeDetailView({ recipe: initialRecipe, relatedRecipes }: Reci
                         flexWrap: 'wrap',
                       }}
                     >
-                      <span
-                        className="muted"
-                        style={{
-                          fontSize: 13,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 5,
-                        }}
-                      >
-                        <Clock size={13} />
-                        {t('recipe.stepTime', { duration: s.duration })}
-                      </span>
+                      {s.duration > 0 ? (
+                        <span
+                          className="muted"
+                          style={{
+                            fontSize: 13,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 5,
+                          }}
+                        >
+                          <Clock size={13} />
+                          {t('recipe.stepTime', { duration: s.duration })}
+                        </span>
+                      ) : (
+                        <span
+                          className="muted"
+                          style={{
+                            fontSize: 12,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 4,
+                            opacity: 0.75,
+                          }}
+                        >
+                          {isVi ? 'Thao tác trực tiếp · Không cần hẹn giờ' : 'Active prep · No timer needed'}
+                        </span>
+                      )}
 
                       {s.tip && (
                         <span

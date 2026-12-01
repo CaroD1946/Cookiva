@@ -79,10 +79,10 @@ const coreRecipes: Recipe[] = [
     ],
     steps: [
       { instruction: 'Blanch beef bones and brisket in boiling water with a pinch of salt for 5 minutes to draw out impurities, then drain and rinse thoroughly under cold running water.', duration: 10, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Rinsing blanched bones guarantees a crystal-clear broth.' },
-      { instruction: 'Char whole unpeeled onions and sliced ginger over open flame or a dry skillet until blackened in spots. Scrape off the burnt outer skins under warm water, smash the ginger lightly, and halve the onions.', duration: 10, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Scraping off the black char keeps bitterness out while retaining smoky sweetness.' },
+      { instruction: 'Char whole unpeeled onions and sliced ginger over open flame or a dry skillet until blackened in spots. Scrape off the burnt outer skins under warm water, smash the ginger lightly, and halve the onions.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Scraping off the black char keeps bitterness out while retaining smoky sweetness.' },
       { instruction: 'Dry-toast star anise and cinnamon stick for 2 minutes until fragrant, then place them in a spice pouch. Add the rinsed bones, brisket, charred ginger & onions, and spice pouch to a large pot; cover with 3.5L water and simmer gently, skimming foam. Remove brisket after 65 minutes (chill in cold water so it stays moist), and simmer bones 45 more minutes. Season broth with fish sauce, salt, and rock sugar.', duration: 110, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Keep at a gentle simmer (never a rolling boil) so the broth stays clear.' },
       { instruction: 'Blanch rice noodles in boiling water for 20–30 seconds until tender yet bouncy, drain well, and divide into warmed bowls. Slice the chilled brisket thinly across the grain.', duration: 10, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Chilled brisket slices cleanly without shredding.' },
-      { instruction: 'Arrange brisket slices, sliced scallions, and chopped herbs over the noodles, then ladle piping-hot spiced broth over the top.', duration: 5, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Serve with Thai basil, culantro, lime wedges, and fresh chili.' },
+      { instruction: 'Arrange brisket slices, sliced scallions, and chopped herbs over the noodles, then ladle piping-hot spiced broth over the top.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Serve with Thai basil, culantro, lime wedges, and fresh chili.' },
     ],
     vi: {
       name: 'Phở Bò',
@@ -103,7 +103,7 @@ const coreRecipes: Recipe[] = [
         { instruction: 'Nướng xém hành tây nguyên củ và gừng trên lửa trực tiếp hoặc chảo gang khô đến khi cháy xém vỏ. Cạo sạch lớp vỏ đen cháy bên ngoài dưới nước ấm, đập dập gừng và bổ đôi hành tây để thả vào nồi hầm.', duration: 10, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Cạo sạch lớp cháy đen giúp nước dùng thơm mùi nướng mà không bị đắng hay đục.' },
         { instruction: 'Rang thơm hoa hồi và thanh quế trên chảo khô 2 phút rồi bọc vào túi vải lọc. Cho xương bò, gầu bò, hành tây & gừng nướng đã sơ chế cùng túi gia vị vào nồi đổ ngập 3.5 lít nước. Ninh lửa liu riu và hớt bọt đều; sau 65 phút vớt gầu bò ra ngâm nước lạnh cho khỏi thâm, ninh tiếp xương 45 phút rồi nêm nước mắm ngon, muối và đường phèn.', duration: 110, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Chỉ để lửa sôi lăn tăn, tuyệt đối không để sôi bùng để nước dùng luôn trong.' },
         { instruction: 'Trần bánh phở qua nước sôi 20–30 giây cho mềm tơi rồi vớt ráo chia vào tô ấm. Gầu bò đã nguội đem thái lát mỏng ngang thớ.', duration: 10, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Thịt gầu nguội săn lại sẽ rất dễ thái lát mỏng đều.' },
-        { instruction: 'Xếp thịt gầu bò, hành hoa chẻ và rau thơm lên mặt bánh phở, chan nước dùng đang sôi nóng hổi ngập tô.', duration: 5, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Ăn nóng kèm húng quế, ngò gai, chanh tươi và ớt lát.' },
+        { instruction: 'Xếp thịt gầu bò, hành hoa chẻ và rau thơm lên mặt bánh phở, chan nước dùng đang sôi nóng hổi ngập tô.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg/960px-Vietnamese_Beef_Noodle_Soup_at_Ming_Viet_Vietnamese_Cuisine_in_Central.jpg', tip: 'Ăn nóng kèm húng quế, ngò gai, chanh tươi và ớt lát.' },
       ],
     },
   },
@@ -132,8 +132,8 @@ const coreRecipes: Recipe[] = [
       { name: 'Cilantro', amount: 1, unit: 'handful' },
     ],
     steps: [
-      { instruction: 'Julienne carrot and daikon, then toss with rice vinegar, sugar, and fine sea salt for a crunchy quick pickle.', duration: 10, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Drain excess brine before stuffing.' },
-      { instruction: 'Toast fresh baguettes until shatteringly crisp on the outside yet airy and pillowy inside.', duration: 5, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Slice lengthwise without cutting completely through.' },
+      { instruction: 'Julienne carrot and daikon, then toss with rice vinegar, sugar, and fine sea salt for a crunchy quick pickle.', duration: 0, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Drain excess brine before stuffing.' },
+      { instruction: 'Toast fresh baguettes until shatteringly crisp on the outside yet airy and pillowy inside.', duration: 0, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Slice lengthwise without cutting completely through.' },
       { instruction: 'Spread savory liver pâté or chili mayo, layer warmed roast pork, quick pickles, fresh cucumber spears, and cilantro sprigs.', duration: 5, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'A splash of Maggi seasoning right before closing elevates the flavor.' },
     ],
     vi: {
@@ -149,9 +149,9 @@ const coreRecipes: Recipe[] = [
         { name: 'Ngò rí', amount: 1, unit: 'nắm' },
       ],
       steps: [
-        { instruction: 'Bào sợi cà rốt và củ cải trắng, bóp với giấm gạo, đường và chút muối biển để làm đồ chua giòn ngọt.', duration: 10, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Vắt nhẹ cho ráo nước chua trước khi kẹp vào bánh.' },
+        { instruction: 'Bào sợi cà rốt và củ cải trắng, bóp với giấm gạo, đường và chút muối biển để làm đồ chua giòn ngọt.', duration: 0, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Vắt nhẹ cho ráo nước chua trước khi kẹp vào bánh.' },
         { instruction: 'Nướng bánh mì đến khi vỏ ngoài vàng giòn rụm nhưng ruột bên trong vẫn mềm xốp.', duration: 5, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Rạch dọc thân bánh mà không cắt rời hẳn hai nửa.' },
-        { instruction: 'Phết pate thơm bùi hoặc bơ trứng, xếp thịt heo quay, đồ chua, dưa leo thái lát và ngò rí tươi.', duration: 5, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Rưới thêm vài giọt nước tương Maggi trước khi kẹp chặt bánh.' },
+        { instruction: 'Phết pate thơm bùi hoặc bơ trứng, xếp thịt heo quay, đồ chua, dưa leo thái lát và ngò rí tươi.', duration: 0, image: 'https://www.themealdb.com/images/media/meals/sonirb1763782831.jpg', tip: 'Rưới thêm vài giọt nước tương Maggi trước khi kẹp chặt bánh.' },
       ],
     },
   },
@@ -179,7 +179,7 @@ const coreRecipes: Recipe[] = [
       { name: 'Sesame oil', amount: 1, unit: 'tsp' },
     ],
     steps: [
-      { instruction: 'Whisk eggs thoroughly with a pinch of white pepper, scramble in hot oil into soft curds, and transfer to a side plate.', duration: 3, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Malaysian_Chinese_fried_rice.jpg/960px-Malaysian_Chinese_fried_rice.jpg', tip: 'Remove eggs while slightly glossy so they stay tender.' },
+      { instruction: 'Whisk eggs thoroughly with a pinch of white pepper, scramble in hot oil into soft curds, and transfer to a side plate.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Malaysian_Chinese_fried_rice.jpg/960px-Malaysian_Chinese_fried_rice.jpg', tip: 'Remove eggs while slightly glossy so they stay tender.' },
       { instruction: 'Heat wok until smoking, add a swirl of high-heat oil, and stir-fry chilled rice, pressing grains to break up lumps.', duration: 8, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Malaysian_Chinese_fried_rice.jpg/960px-Malaysian_Chinese_fried_rice.jpg', tip: 'High heat is critical for proper wok hei aroma.' },
       { instruction: 'Drizzle soy sauce along the wok edges to caramelize, fold in scrambled eggs, sesame oil, and freshly sliced scallions.', duration: 7, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Malaysian_Chinese_fried_rice.jpg/960px-Malaysian_Chinese_fried_rice.jpg', tip: 'Toss vigorously for 30 seconds before plating.' },
     ],
@@ -197,7 +197,7 @@ const coreRecipes: Recipe[] = [
       steps: [
         { instruction: 'Đánh tan trứng với chút tiêu sọ, xào nhanh trên chảo dầu nóng cho vừa chín tới rồi trút ra đĩa riêng.', duration: 3, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Malaysian_Chinese_fried_rice.jpg/960px-Malaysian_Chinese_fried_rice.jpg', tip: 'Giữ trứng hơi ướt nhẹ để trứng giữ độ mềm ngọt.' },
         { instruction: 'Đun chảo lòng sâu thật nóng, cho dầu ăn vào phi thơm rồi trút cơm nguội vào đảo đều tay, ấn nhẹ cho tơi hạt.', duration: 8, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Malaysian_Chinese_fried_rice.jpg/960px-Malaysian_Chinese_fried_rice.jpg', tip: 'Lửa lớn là yếu tố quyết định mùi thơm xém chảo (wok hei).' },
-        { instruction: 'Rưới nước tương men theo thành chảo để dậy mùi thơm, trút trứng và hành lá thái nhỏ vào đảo đều cùng dầu mè.', duration: 7, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Malaysian_Chinese_fried_rice.jpg/960px-Malaysian_Chinese_fried_rice.jpg', tip: 'Xốc chảo nhanh 30 giây rồi bày ra đĩa thưởng thức nóng.' },
+        { instruction: 'Rưới nước tương men theo thành chảo để dậy mùi thơm, trút trứng và hành lá thái nhỏ vào đảo đều cùng dầu mè.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Malaysian_Chinese_fried_rice.jpg/960px-Malaysian_Chinese_fried_rice.jpg', tip: 'Xốc chảo nhanh 30 giây rồi bày ra đĩa thưởng thức nóng.' },
       ],
     },
   },
@@ -241,8 +241,8 @@ const coreRecipes: Recipe[] = [
         { name: 'Gừng tươi', amount: 15, unit: 'g' },
       ],
       steps: [
-        { instruction: 'Khuấy đều nước tương, mirin, đường nâu và gừng tươi nạo nhuyễn trong bát cho tan hết đường.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg/960px-Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg', tip: 'Gừng tươi giúp cân bằng vị ngọt đậm của sốt tare.' },
-        { instruction: 'Đặt đùi gà áp mặt da xuống chảo gang nóng trên lửa vừa cao cho da vàng giòn rụm.', duration: 10, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg/960px-Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg', tip: 'Chắt bớt mỡ gà trong chảo trước khi đổ nước sốt vào.' },
+        { instruction: 'Khuấy đều nước tương, mirin, đường nâu và gừng tươi nạo nhuyễn trong bát cho tan hết đường.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg/960px-Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg', tip: 'Gừng tươi giúp cân bằng vị ngọt đậm của sốt tare.' },
+        { instruction: 'Đặt đùi gà áp mặt da xuống chảo gang nóng trên lửa vừa cao cho da vàng giòn rụm.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg/960px-Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg', tip: 'Chắt bớt mỡ gà trong chảo trước khi đổ nước sốt vào.' },
         { instruction: 'Lật mặt thịt gà, đổ sốt teriyaki vào đun sôi liu riu, liên tục múc sốt rưới đều lên gà đến khi sốt sánh bóng keo lại.', duration: 16, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg/960px-Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg', tip: 'Để thịt nghỉ 4 phút trước khi thái lát mỏng.' },
       ],
     },
@@ -272,7 +272,7 @@ const coreRecipes: Recipe[] = [
     ],
     steps: [
       { instruction: 'Boil spaghetti in vigorously boiling salted water until 1 minute shy of al dente. Reserve half a mug of pasta cooking liquid.', duration: 10, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Espaguetis_carbonara.jpg/960px-Espaguetis_carbonara.jpg', tip: 'The water should taste like the sea.' },
-      { instruction: 'Slowly render pancetta in a wide skillet until golden and crisp; toast freshly cracked black peppercorns directly in the rendered fat.', duration: 7, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Espaguetis_carbonara.jpg/960px-Espaguetis_carbonara.jpg', tip: 'Toasting pepper releases essential spicy aromatics.' },
+      { instruction: 'Slowly render pancetta in a wide skillet until golden and crisp; toast freshly cracked black peppercorns directly in the rendered fat.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Espaguetis_carbonara.jpg/960px-Espaguetis_carbonara.jpg', tip: 'Toasting pepper releases essential spicy aromatics.' },
       { instruction: 'Remove pan from heat. Transfer hot pasta in, pour in whisked egg yolk and pecorino paste, tossing continuously with pasta water into a glossy cream.', duration: 8, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Espaguetis_carbonara.jpg/960px-Espaguetis_carbonara.jpg', tip: 'Emulsify rapidly to create a mirror-smooth sheen.' },
     ],
     vi: {
@@ -317,8 +317,8 @@ const coreRecipes: Recipe[] = [
       { name: 'Maple syrup', amount: 60, unit: 'ml' },
     ],
     steps: [
-      { instruction: 'Whisk all-purpose flour, baking powder, salt, and sugar in a large bowl. Separately combine buttermilk, melted butter, and egg.', duration: 5, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Have wet ingredients at room temperature.' },
-      { instruction: 'Gently fold wet into dry ingredients just until combined. Small flour pockets are desirable and create pockets of lightness.', duration: 3, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Rest batter for 5-10 minutes before cooking.' },
+      { instruction: 'Whisk all-purpose flour, baking powder, salt, and sugar in a large bowl. Separately combine buttermilk, melted butter, and egg.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Have wet ingredients at room temperature.' },
+      { instruction: 'Gently fold wet into dry ingredients just until combined. Small flour pockets are desirable and create pockets of lightness.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Rest batter for 5-10 minutes before cooking.' },
       { instruction: 'Ladle batter onto a lightly greased hot griddle. Cook until surface bubbles pop and stay open, flip once, and cook until golden brown.', duration: 12, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Serve immediately with warm maple syrup.' },
     ],
     vi: {
@@ -334,8 +334,8 @@ const coreRecipes: Recipe[] = [
       ],
       steps: [
         { instruction: 'Trộn bột mì, bột nở, muối và đường trong âu lớn. Ở âu riêng, đánh tan buttermilk, bơ đun chảy và trứng gà.', duration: 5, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Để các nguyên liệu lỏng ở nhiệt độ phòng trước khi làm.' },
-        { instruction: 'Đổ nguyên liệu ướt vào âu bột khô, khuấy nhẹ cho hòa quyện. Vẫn còn vài lợn cợn bột nhỏ là hoàn hảo.', duration: 3, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Để bột nghỉ 5-10 phút cho bột nở kích hoạt.' },
-        { instruction: 'Múc từng muỗng bột lên chảo chống dính nóng nhẹ có quét bơ. Rán đến khi bề mặt nổi bọt khí thì lật mặt bánh rán vàng nâu.', duration: 12, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Ăn ngay khi còn nóng hổi cùng siro phong.' },
+        { instruction: 'Đổ nguyên liệu ướt vào âu bột khô, khuấy nhẹ cho hòa quyện. Vẫn còn vài lợn cợn bột nhỏ là hoàn hảo.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Để bột nghỉ 5-10 phút cho bột nở kích hoạt.' },
+        { instruction: 'Múc từng muỗng bột lên chảo chống dính nóng nhẹ có quét bơ. Rán đến khi bề mặt nổi bọt khí thì lật mặt bánh rán vàng nâu.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg/960px-Buttermilk_pancakes%2C_cr%C3%A8me_fraiche%2C_berry_compote%2C_fresh_berries_%26_maple_syrup_-_Malt_Cafe_2026-04-22.jpg', tip: 'Ăn ngay khi còn nóng hổi cùng siro phong.' },
       ],
     },
   },
@@ -362,8 +362,8 @@ const coreRecipes: Recipe[] = [
       { name: 'Ice', amount: 1, unit: 'cup' },
     ],
     steps: [
-      { instruction: 'Sift ceremonial matcha into a chawan or bowl, add 75°C water, and whisk in a rapid "W" motion with a bamboo chasen until a fine micro-foam forms.', duration: 3, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Iced_green_tea_latte.jpg/960px-Iced_green_tea_latte.jpg', tip: 'Whisk from your wrist, not your elbow.' },
-      { instruction: 'Fill a tall chilled glass with clear ice cubes, pour in cold whole or oat milk, and gently float the frothed green matcha on top.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Iced_green_tea_latte.jpg/960px-Iced_green_tea_latte.jpg', tip: 'Pour matcha slowly over the ice to create two distinct editorial layers.' },
+      { instruction: 'Sift ceremonial matcha into a chawan or bowl, add 75°C water, and whisk in a rapid "W" motion with a bamboo chasen until a fine micro-foam forms.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Iced_green_tea_latte.jpg/960px-Iced_green_tea_latte.jpg', tip: 'Whisk from your wrist, not your elbow.' },
+      { instruction: 'Fill a tall chilled glass with clear ice cubes, pour in cold whole or oat milk, and gently float the frothed green matcha on top.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Iced_green_tea_latte.jpg/960px-Iced_green_tea_latte.jpg', tip: 'Pour matcha slowly over the ice to create two distinct editorial layers.' },
     ],
     vi: {
       name: 'Matcha Latte Đá',
@@ -376,8 +376,8 @@ const coreRecipes: Recipe[] = [
         { name: 'Đá viên', amount: 1, unit: 'cốc' },
       ],
       steps: [
-        { instruction: 'Rây matcha vào bát chawan, thêm nước ấm 75°C và đánh nhanh theo hình chữ "W" bằng chổi chasen cho đến khi nổi bọt mịn.', duration: 3, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Iced_green_tea_latte.jpg/960px-Iced_green_tea_latte.jpg', tip: 'Đánh từ cổ tay thật dẻo dai thay vì cả cánh tay.' },
-        { instruction: 'Cho đá đầy ly cao, rót sữa tươi vào rồi nhẹ nhàng rót lớp matcha đánh bọt lên trên cùng.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Iced_green_tea_latte.jpg/960px-Iced_green_tea_latte.jpg', tip: 'Rót matcha từ từ lên đá để tạo 2 tầng màu tuyệt đẹp.' },
+        { instruction: 'Rây matcha vào bát chawan, thêm nước ấm 75°C và đánh nhanh theo hình chữ "W" bằng chổi chasen cho đến khi nổi bọt mịn.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Iced_green_tea_latte.jpg/960px-Iced_green_tea_latte.jpg', tip: 'Đánh từ cổ tay thật dẻo dai thay vì cả cánh tay.' },
+        { instruction: 'Cho đá đầy ly cao, rót sữa tươi vào rồi nhẹ nhàng rót lớp matcha đánh bọt lên trên cùng.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Iced_green_tea_latte.jpg/960px-Iced_green_tea_latte.jpg', tip: 'Rót matcha từ từ lên đá để tạo 2 tầng màu tuyệt đẹp.' },
       ],
     },
   },
@@ -404,7 +404,7 @@ const coreRecipes: Recipe[] = [
       { name: 'Milk', amount: 180, unit: 'ml' },
     ],
     steps: [
-      { instruction: 'Hull strawberries and add alongside frozen banana, cold milk, and rich Greek yogurt into a high-speed blender jug.', duration: 1, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Glass_of_strawberry_smoothie_%286828826294%29.jpg/960px-Glass_of_strawberry_smoothie_%286828826294%29.jpg', tip: 'Liquid goes in first to prevent blades from jamming.' },
+      { instruction: 'Hull strawberries and add alongside frozen banana, cold milk, and rich Greek yogurt into a high-speed blender jug.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Glass_of_strawberry_smoothie_%286828826294%29.jpg/960px-Glass_of_strawberry_smoothie_%286828826294%29.jpg', tip: 'Liquid goes in first to prevent blades from jamming.' },
       { instruction: 'Blend on low speed for 15 seconds, then ramp to maximum speed for 45 seconds until silky smooth and pastel pink.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Glass_of_strawberry_smoothie_%286828826294%29.jpg/960px-Glass_of_strawberry_smoothie_%286828826294%29.jpg', tip: 'Garnish with a fresh strawberry slice.' },
     ],
     vi: {
@@ -418,7 +418,7 @@ const coreRecipes: Recipe[] = [
         { name: 'Sữa tươi', amount: 180, unit: 'ml' },
       ],
       steps: [
-        { instruction: 'Bỏ cuống dâu tây, cho vào cối xay cùng chuối đông lạnh, sữa tươi và sữa chua Hy Lạp.', duration: 1, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Glass_of_strawberry_smoothie_%286828826294%29.jpg/960px-Glass_of_strawberry_smoothie_%286828826294%29.jpg', tip: 'Cho nguyên liệu lỏng vào trước để lưỡi dao không bị kẹt.' },
+        { instruction: 'Bỏ cuống dâu tây, cho vào cối xay cùng chuối đông lạnh, sữa tươi và sữa chua Hy Lạp.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Glass_of_strawberry_smoothie_%286828826294%29.jpg/960px-Glass_of_strawberry_smoothie_%286828826294%29.jpg', tip: 'Cho nguyên liệu lỏng vào trước để lưỡi dao không bị kẹt.' },
         { instruction: 'Xay ở tốc độ thấp 15 giây rồi tăng lên tốc độ tối đa 45 giây đến khi hỗn hợp nhuyễn mịn có màu hồng pastel.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Glass_of_strawberry_smoothie_%286828826294%29.jpg/960px-Glass_of_strawberry_smoothie_%286828826294%29.jpg', tip: 'Trang trí miệng ly bằng một lát dâu tây tươi.' },
       ],
     },
@@ -448,7 +448,7 @@ const coreRecipes: Recipe[] = [
     steps: [
       { instruction: 'Pour sweetened condensed milk into the base of a heatproof glass. Place phin filter on top with freshly ground dark roast coffee.', duration: 2, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Gently screw the press plate without over-tightening.' },
       { instruction: 'Bloom coffee with a splash of 95°C water for 30 seconds, then fill the chamber with hot water and cover while it slowly drips.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Ideal drip time is 4 to 5 minutes.' },
-      { instruction: 'Vigorously stir the hot concentrated coffee with the condensed milk until combined, then pour over a glass packed with ice.', duration: 2, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Enjoy immediately with a glass straw.' },
+      { instruction: 'Vigorously stir the hot concentrated coffee with the condensed milk until combined, then pour over a glass packed with ice.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Enjoy immediately with a glass straw.' },
     ],
     vi: {
       name: 'Cà Phê Sữa Đá',
@@ -461,9 +461,9 @@ const coreRecipes: Recipe[] = [
         { name: 'Đá bi tinh khiết', amount: 1, unit: 'cốc' },
       ],
       steps: [
-        { instruction: 'Rót sữa đặc vào đáy ly chịu nhiệt. Đặt phin lên trên miệng ly và cho bột cà phê xay vừa vào phin.', duration: 2, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Vặn nhẹ tấm nén vừa tay, không siết quá chặt.' },
+        { instruction: 'Rót sữa đặc vào đáy ly chịu nhiệt. Đặt phin lên trên miệng ly và cho bột cà phê xay vừa vào phin.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Vặn nhẹ tấm nén vừa tay, không siết quá chặt.' },
         { instruction: 'Ủ cà phê với chút nước sôi trong 30 giây, sau đó châm đầy nước sôi và đậy nắp để cà phê nhỏ giọt chậm rãi.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Thời gian nhỏ giọt lý tưởng từ 4 đến 5 phút.' },
-        { instruction: 'Dùng muỗng khuấy đều cà phê nóng đậm đặc với sữa đặc cho hòa quyện, sau đó trút vào ly đầy đá viên.', duration: 2, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Thưởng thức ngay khi còn lạnh sâu.' },
+        { instruction: 'Dùng muỗng khuấy đều cà phê nóng đậm đặc với sữa đặc cho hòa quyện, sau đó trút vào ly đầy đá viên.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg/960px-C%C3%80_PH%C3%8A_S%E1%BB%AEA_PHA_PHIN.jpg', tip: 'Thưởng thức ngay khi còn lạnh sâu.' },
       ],
     },
   },
@@ -491,8 +491,8 @@ const coreRecipes: Recipe[] = [
     ],
     steps: [
       { instruction: 'Brew black tea in fresh boiling water for 4 minutes. Stir in natural cane sugar while hot until fully dissolved, then chill.', duration: 5, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Avoid over-steeping black tea to prevent bitterness.' },
-      { instruction: 'Muddle ripe peach slices with fresh lemon juice in a cocktail shaker or pitcher to release the sweet fragrant juices.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Keep a few slices intact for gorgeous presentation.' },
-      { instruction: 'Combine steeped tea with muddled fruit, strain over plenty of cracked ice, and garnish with fresh mint sprigs and peach wedges.', duration: 3, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Serve extra chilled.' },
+      { instruction: 'Muddle ripe peach slices with fresh lemon juice in a cocktail shaker or pitcher to release the sweet fragrant juices.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Keep a few slices intact for gorgeous presentation.' },
+      { instruction: 'Combine steeped tea with muddled fruit, strain over plenty of cracked ice, and garnish with fresh mint sprigs and peach wedges.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Serve extra chilled.' },
     ],
     vi: {
       name: 'Trà Đào Thanh Mát',
@@ -506,8 +506,8 @@ const coreRecipes: Recipe[] = [
       ],
       steps: [
         { instruction: 'Ủ trà đen trong nước sôi khoảng 4 phút. Khuấy tan đường khi trà còn nóng rồi để nguội.', duration: 5, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Không ngâm trà quá lâu tránh vị chát đắng.' },
-        { instruction: 'Dầm nhẹ vài lát đào cùng nước cốt chanh tươi trong bình lắc để lấy nước cốt đào thơm nồng.', duration: 4, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Giữ lại vài lát đào nguyên miếng để trang trí.' },
-        { instruction: 'Hòa trà với nước cốt đào, rót vào ly nhiều đá viên và trang trí bằng ngọn bạc hà tươi cùng miếng đào giòn.', duration: 3, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Uống thật lạnh để giải nhiệt.' },
+        { instruction: 'Dầm nhẹ vài lát đào cùng nước cốt chanh tươi trong bình lắc để lấy nước cốt đào thơm nồng.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Giữ lại vài lát đào nguyên miếng để trang trí.' },
+        { instruction: 'Hòa trà với nước cốt đào, rót vào ly nhiều đá viên và trang trí bằng ngọn bạc hà tươi cùng miếng đào giòn.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Peach_iced_tea_with_orange_slices.jpg/960px-Peach_iced_tea_with_orange_slices.jpg', tip: 'Uống thật lạnh để giải nhiệt.' },
       ],
     },
   },
@@ -535,7 +535,7 @@ const coreRecipes: Recipe[] = [
       { name: 'Mixed herbs', amount: 1, unit: 'tbsp' },
     ],
     steps: [
-      { instruction: 'Whisk olive oil, freshly squeezed lemon juice, crushed garlic, and finely minced fresh herbs in a bowl, then coat chicken thoroughly.', duration: 10, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pesto_Chicken_and_Grilled_Zucchini.jpg/960px-Pesto_Chicken_and_Grilled_Zucchini.jpg', tip: 'Marinate for at least 20 minutes for maximum tenderness.' },
+      { instruction: 'Whisk olive oil, freshly squeezed lemon juice, crushed garlic, and finely minced fresh herbs in a bowl, then coat chicken thoroughly.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pesto_Chicken_and_Grilled_Zucchini.jpg/960px-Pesto_Chicken_and_Grilled_Zucchini.jpg', tip: 'Marinate for at least 20 minutes for maximum tenderness.' },
       { instruction: 'Preheat a heavy grill pan to high heat. Sear chicken without moving for 6 minutes per side until prominent charred grill marks appear.', duration: 20, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pesto_Chicken_and_Grilled_Zucchini.jpg/960px-Pesto_Chicken_and_Grilled_Zucchini.jpg', tip: 'Internal temperature should register 74°C.' },
       { instruction: 'Transfer chicken to a warm cutting board and rest for 5 full minutes before slicing on a bias to lock in all savory juices.', duration: 5, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pesto_Chicken_and_Grilled_Zucchini.jpg/960px-Pesto_Chicken_and_Grilled_Zucchini.jpg', tip: 'Drizzle remaining resting juices over the slices.' },
     ],
@@ -583,7 +583,7 @@ const coreRecipes: Recipe[] = [
     steps: [
       { instruction: 'Slice pork shoulder into thin ribbons; marinate with pounded lemongrass, fish sauce, dark soy, honey, and shallots.', duration: 15, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bun._BBQ_Honey_Pork_-_The_Big_Bowl_2024-01-14.jpg/960px-Bun._BBQ_Honey_Pork_-_The_Big_Bowl_2024-01-14.jpg', tip: 'Marinate chilled for at least 30 minutes if time permits.' },
       { instruction: 'Grill pork over hot charcoal or in a smoking cast-iron grill pan until deeply caramelized and lightly charred along the edges.', duration: 18, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bun._BBQ_Honey_Pork_-_The_Big_Bowl_2024-01-14.jpg/960px-Bun._BBQ_Honey_Pork_-_The_Big_Bowl_2024-01-14.jpg', tip: 'Do not overcrowd pan so pork chars instead of steams.' },
-      { instruction: 'Layer bowls with cooked vermicelli noodles, fresh mint, perilla, pickled daikon and carrot, sliced cucumber, and sizzling pork. Spoon over nuoc cham.', duration: 12, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bun._BBQ_Honey_Pork_-_The_Big_Bowl_2024-01-14.jpg/960px-Bun._BBQ_Honey_Pork_-_The_Big_Bowl_2024-01-14.jpg', tip: 'Top with crushed roasted peanuts and crispy fried shallots.' },
+      { instruction: 'Layer bowls with cooked vermicelli noodles, fresh mint, perilla, pickled daikon and carrot, sliced cucumber, and sizzling pork. Spoon over nuoc cham.', duration: 0, image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bun._BBQ_Honey_Pork_-_The_Big_Bowl_2024-01-14.jpg/960px-Bun._BBQ_Honey_Pork_-_The_Big_Bowl_2024-01-14.jpg', tip: 'Top with crushed roasted peanuts and crispy fried shallots.' },
     ],
     vi: {
       name: 'Bún Thịt Nướng',
