@@ -41,6 +41,7 @@ type DishArchetype =
   | 'drink'
   | 'pizza'
   | 'burger'
+  | 'banh_mi'
   | 'pasta'
   | 'rice_bowl'
   | 'salad'
@@ -85,7 +86,10 @@ function detectArchetype(recipe: Recipe): DishArchetype {
   if (/pizza|pide|naan|bruschetta|okonomiyaki|banh-xeo|quiche|crepe|pancake|frittata|flatbread|tortilla/.test(hay)) {
     return 'pizza';
   }
-  if (/burger|banh-mi|taco|quesadilla|sandwich|sando|shawarma|croque|carnitas|hot-dog|wrap|sub/.test(hay)) {
+  if (/banh-mi|baguette|hoagie|hot-dog|shawarma|\bsub\b/.test(hay)) {
+    return 'banh_mi';
+  }
+  if (/burger|taco|quesadilla|sandwich|sando|croque|carnitas|wrap/.test(hay)) {
     return 'burger';
   }
   return 'plate';
@@ -110,6 +114,18 @@ function guessIngredientColor(name: string, index: number): string {
   return palette[index % palette.length];
 }
 
+function guessDrinkBaseColor(recipe: Recipe): string {
+  const hay = `${recipe.slug} ${recipe.name} ${recipe.ingredients.map((i) => i.name).join(' ')}`.toLowerCase();
+  if (/matcha|green tea|trà xanh|avocado|bơ|pistachio|kiwi/.test(hay)) return '#679B46';
+  if (/strawberry|dâu|raspberry|cranberry|watermelon|dưa hấu|hibiscus|cherry|grenadine/.test(hay)) return '#DC566C';
+  if (/mango|xoài|orange|cam|pineapple|dứa|passion|chanh dây|turmeric/.test(hay)) return '#F0A830';
+  if (/peach|đào|apricot|tangerine/.test(hay)) return '#DE7D34';
+  if (/mojito|lime|chanh|mint|bạc hà|cucumber/.test(hay)) return '#8EC95C';
+  if (/blueberry|việt quất|taro|khoai môn|ube|lavender/.test(hay)) return '#9267B8';
+  if (/milk tea|trà sữa|thai tea|chai|caramel/.test(hay)) return '#C6884F';
+  if (/coffee|cà phê|espresso|americano|cold brew|mocha|cocoa|chocolate|sô cô la/.test(hay)) return '#5E361E';
+  return '#8C5E3C';
+}
 function isBrothOrAromaticIngredient(name: string): boolean {
   const n = name.toLowerCase();
   return /broth|stock|nước dùng|nước hầm|xương|bone|hoa hồi|star anise|quế|cinnamon|gừng|ginger|sả|lemongrass|hành tây|onion|tỏi|garlic|thảo quả|cardamom|nguyệt quế|bay leaf|mắm ruốc|shrimp paste|coconut|nước cốt dừa|curry|cà ri|miso|tamarind|me|sốt|sauce|paste|tương|vinegar|giấm|wine|rượu|tea|trà|coffee|cà phê|espresso|milk|sữa|cream|kem|nước màu|annatto|hạt điều/.test(
@@ -179,7 +195,7 @@ function buildDishParts(recipe: Recipe, archetype: DishArchetype, locale: string
       subIngredients: subList,
       searchKeyword: keyword,
       relatedRecipe: findRelatedRecipe(recipe.slug, keyword),
-      colorHex: archetype === 'drink' ? '#8C5E3C' : '#C97A2E',
+      colorHex: archetype === 'drink' ? guessDrinkBaseColor(recipe) : '#C97A2E',
     });
   }
 
@@ -725,10 +741,17 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
             cube.rotation.set(k * 0.4, k * 0.7, 0.3);
             group.add(cube);
           }
+        } else if (/lemon|lime|orange|peach|chanh|cam|đào/i.test(p.title)) {
+          const sliceGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.045, 24);
+          const slice = new THREE.Mesh(sliceGeo, makeMat(p.colorHex, { roughness: 0.3 }));
+          slice.rotation.set(0.45, angle, 0.7);
+          group.position.set(Math.cos(angle) * 0.44, 1.56, Math.sin(angle) * 0.44);
+          group.add(slice);
+          disposableGeos.push(sliceGeo);
         } else {
-          const gemGeo = new THREE.DodecahedronGeometry(0.18, 1);
-          const gem = new THREE.Mesh(gemGeo, makeMat(p.colorHex, { roughness: 0.32 }));
-          group.position.set(Math.cos(angle) * 0.32, 1.52 + (idx % 2) * 0.06, Math.sin(angle) * 0.32);
+          const gemGeo = new THREE.DodecahedronGeometry(0.14, 1);
+          const gem = new THREE.Mesh(gemGeo, makeMat(p.colorHex, { roughness: 0.35 }));
+          group.position.set(Math.cos(angle) * 0.28, 1.46 + (idx % 2) * 0.05, Math.sin(angle) * 0.28);
           group.add(gem);
           disposableGeos.push(gemGeo);
         }
@@ -778,6 +801,61 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
         dishGroup.add(cluster);
         registerPart(p.id, cluster, new THREE.Vector3(0, 0.2, 0));
       });
+    } else if (archetype === 'banh_mi') {
+      // Elongated crispy Vietnamese baguette (Bánh Mì) on ceramic plate
+      const plateGeo = new THREE.CylinderGeometry(1.52, 1.28, 0.09, 56);
+      const plate = new THREE.Mesh(plateGeo, makeMat('#F7F3EC', { roughness: 0.2 }));
+      plate.scale.set(1.22, 1, 0.85);
+      plate.position.y = 0.05;
+      dishGroup.add(plate);
+      disposableGeos.push(plateGeo);
+
+      const bunTex = createBreadTexture('#DEA459');
+      disposableTexs.push(bunTex);
+      const breadMat = makeMat('#FFFFFF', { map: bunTex, roughness: 0.56 });
+
+      const botGeo = new THREE.CapsuleGeometry(0.36, 1.32, 12, 24);
+      const botBread = new THREE.Mesh(botGeo, breadMat);
+      botBread.rotation.z = Math.PI / 2;
+      botBread.scale.set(0.55, 1, 1.08);
+      botBread.position.y = 0.22;
+      dishGroup.add(botBread);
+      disposableGeos.push(botGeo);
+
+      let yCursor = 0.34;
+      if (brothPart) {
+        const sauceGeo = new THREE.BoxGeometry(1.58, 0.05, 0.48);
+        const sauce = new THREE.Mesh(sauceGeo, makeMat(brothPart.colorHex, { roughness: 0.24 }));
+        sauce.position.y = yCursor;
+        dishGroup.add(sauce);
+        disposableGeos.push(sauceGeo);
+        registerPart(brothPart.id, sauce, new THREE.Vector3(-0.75, 0.16, 0.38));
+        yCursor += 0.06;
+      }
+
+      solidParts.forEach((p, idx) => {
+        const isBread = /bun|bread|bánh mì|baguette/i.test(p.title);
+        if (isBread && idx === 0) {
+          registerPart(p.id, botBread, new THREE.Vector3(0.85, 0.08, 0.32));
+          return;
+        }
+        const stripGeo = new THREE.BoxGeometry(1.54 - idx * 0.04, 0.1, 0.52 - idx * 0.02);
+        const strip = new THREE.Mesh(stripGeo, makeMat(p.colorHex, { roughness: 0.42 }));
+        strip.position.set(0, yCursor, (idx % 2 === 0 ? 1 : -1) * 0.04);
+        dishGroup.add(strip);
+        disposableGeos.push(stripGeo);
+        const xPin = -0.65 + (idx / Math.max(1, solidParts.length - 1)) * 1.3;
+        registerPart(p.id, strip, new THREE.Vector3(xPin, 0.14, 0.34));
+        yCursor += 0.1;
+      });
+
+      const topGeo = new THREE.CapsuleGeometry(0.36, 1.32, 12, 24);
+      const topBread = new THREE.Mesh(topGeo, breadMat);
+      topBread.rotation.z = Math.PI / 2;
+      topBread.scale.set(0.58, 1, 1.08);
+      topBread.position.y = yCursor + 0.08;
+      dishGroup.add(topBread);
+      disposableGeos.push(topGeo);
     } else if (archetype === 'burger') {
       const plateGeo = new THREE.CylinderGeometry(1.42, 1.18, 0.1, 56);
       const plate = new THREE.Mesh(plateGeo, makeMat('#F7F3EC', { roughness: 0.2 }));
@@ -1285,7 +1363,32 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
           'radial-gradient(circle at 50% 35%, var(--paper-warm) 0%, var(--paper) 78%)',
       }}
     >
-      {/* Top 3D Controls */}
+      {/* Top-Left Hint Pill */}
+      <span
+        style={{
+          position: 'absolute',
+          top: 12,
+          left: 12,
+          zIndex: 20,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 5,
+          fontSize: 11,
+          fontWeight: 600,
+          padding: '5px 10px',
+          borderRadius: 'var(--radius-full)',
+          backgroundColor: 'var(--paper)',
+          border: '1px solid var(--line)',
+          color: 'var(--muted)',
+          boxShadow: 'var(--shadow-sm)',
+          pointerEvents: 'none',
+        }}
+      >
+        <MousePointerClick size={12} style={{ color: 'var(--accent)' }} />
+        {isVi ? 'Bấm nhãn hoặc rê lên món' : 'Click pins or hover dish'}
+      </span>
+
+      {/* Top-Right 3D Controls */}
       <div
         style={{
           position: 'absolute',
@@ -1297,24 +1400,6 @@ export function Dish3DViewer({ recipe, onJumpToSection }: Dish3DViewerProps) {
           gap: 8,
         }}
       >
-        <span
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 5,
-            fontSize: 12,
-            fontWeight: 600,
-            padding: '6px 11px',
-            borderRadius: 'var(--radius-full)',
-            backgroundColor: 'var(--paper)',
-            border: '1px solid var(--line)',
-            color: 'var(--muted)',
-            boxShadow: 'var(--shadow-sm)',
-          }}
-        >
-          <MousePointerClick size={13} style={{ color: 'var(--accent)' }} />
-          {isVi ? 'Bấm nhãn hoặc rê lên món' : 'Click pins or hover dish'}
-        </span>
 
         <button
           type="button"
