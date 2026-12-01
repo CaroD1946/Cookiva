@@ -49,49 +49,66 @@ export function SubmitRecipePage() {
   };
 
   return (
-    <div className="container-max py-12">
-      <h1 className="mb-8">Gửi công thức của bạn</h1>
+    <div className="container" style={{ maxWidth: 820, paddingTop: 28, paddingBottom: 64 }}>
+      <h1 className="serif" style={{ fontSize: 'clamp(28px, 4vw, 38px)', margin: '0 0 22px' }}>
+        Gửi công thức của bạn
+      </h1>
 
-      <form onSubmit={handleSubmit} className="max-w-2xl card p-8 space-y-6">
+      <form
+        onSubmit={handleSubmit}
+        className="panel"
+        style={{ backgroundColor: 'var(--paper)', padding: '26px 28px', display: 'flex', flexDirection: 'column', gap: 24 }}
+      >
         {error && (
-          <div className="p-3 bg-red-100 border border-red-300 text-red-700 rounded-lg">
+          <div
+            style={{
+              padding: '12px 14px',
+              borderRadius: 'var(--radius)',
+              backgroundColor: 'var(--accent-soft)',
+              border: '1px solid var(--accent-border)',
+              color: 'var(--accent)',
+              fontSize: 14,
+              fontWeight: 600,
+            }}
+          >
             {error}
           </div>
         )}
 
         {/* Basic Info */}
         <section>
-          <h3 className="font-semibold mb-4">Thông tin cơ bản</h3>
-          <div className="space-y-4">
+          <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 14px' }}>Thông tin cơ bản</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div>
-              <label className="block text-sm font-semibold mb-1">Tên công thức *</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Tên công thức *</label>
               <input
                 type="text"
                 value={form.title || ''}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="input-field"
+                className="field"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-1">Mô tả ngắn *</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Mô tả ngắn *</label>
               <textarea
                 value={form.description || ''}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="input-field"
+                className="field"
                 rows={3}
+                style={{ height: 'auto', paddingTop: 12, paddingBottom: 12, resize: 'vertical' }}
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-1">URL ảnh bìa</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>URL ảnh bìa</label>
               <input
                 type="url"
                 value={form.imageUrl || ''}
                 onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-                className="input-field"
+                className="field"
                 placeholder="https://..."
               />
             </div>
@@ -100,40 +117,40 @@ export function SubmitRecipePage() {
 
         {/* Time & Difficulty */}
         <section>
-          <h3 className="font-semibold mb-4">Thời gian & Độ khó</h3>
-          <div className="grid grid-cols-2 gap-4">
+          <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 14px' }}>Thời gian & Độ khó</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
             <div>
-              <label className="block text-sm font-semibold mb-1">Chuẩn bị (phút) *</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Chuẩn bị (phút) *</label>
               <input
                 type="number"
                 value={form.prepMinutes || 0}
                 onChange={(e) => setForm({ ...form, prepMinutes: parseInt(e.target.value) || 0 })}
-                className="input-field"
+                className="field"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-1">Nấu (phút) *</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Nấu (phút) *</label>
               <input
                 type="number"
                 value={form.cookMinutes || 0}
                 onChange={(e) => setForm({ ...form, cookMinutes: parseInt(e.target.value) || 0 })}
-                className="input-field"
+                className="field"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-1">Khẩu phần *</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Khẩu phần *</label>
               <input
                 type="number"
                 value={form.servings || 2}
                 onChange={(e) => setForm({ ...form, servings: parseInt(e.target.value) || 2 })}
-                className="input-field"
+                className="field"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-1">Độ khó *</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Độ khó *</label>
               <CustomSelect
                 value={form.difficulty || 'EASY'}
                 onChange={(val) => setForm({ ...form, difficulty: val as any })}
@@ -151,10 +168,25 @@ export function SubmitRecipePage() {
 
         {/* Ingredients */}
         <section>
-          <h3 className="font-semibold mb-4">Nguyên liệu *</h3>
-          <div className="space-y-3">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0 }}>Nguyên liệu *</h3>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              style={{ fontSize: 12.5, padding: '6px 12px', height: 'auto' }}
+              onClick={() =>
+                setForm({
+                  ...form,
+                  ingredients: [...(form.ingredients || []), { name: '', quantity: null, unit: '', isOptional: false }],
+                })
+              }
+            >
+              + Thêm nguyên liệu
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {form.ingredients?.map((ing, i) => (
-              <div key={i} className="grid grid-cols-12 gap-2">
+              <div key={i} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 10 }}>
                 <input
                   type="text"
                   placeholder="Tên nguyên liệu"
@@ -164,7 +196,7 @@ export function SubmitRecipePage() {
                     newIngs[i].name = e.target.value;
                     setForm({ ...form, ingredients: newIngs });
                   }}
-                  className="input-field col-span-6"
+                  className="field"
                   required
                 />
                 <input
@@ -176,7 +208,7 @@ export function SubmitRecipePage() {
                     newIngs[i].quantity = e.target.value ? parseFloat(e.target.value) : null;
                     setForm({ ...form, ingredients: newIngs });
                   }}
-                  className="input-field col-span-3"
+                  className="field"
                 />
                 <input
                   type="text"
@@ -187,7 +219,7 @@ export function SubmitRecipePage() {
                     newIngs[i].unit = e.target.value;
                     setForm({ ...form, ingredients: newIngs });
                   }}
-                  className="input-field col-span-3"
+                  className="field"
                 />
               </div>
             ))}
@@ -196,10 +228,28 @@ export function SubmitRecipePage() {
 
         {/* Steps */}
         <section>
-          <h3 className="font-semibold mb-4">Cách làm *</h3>
-          <div className="space-y-3">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0 }}>Cách làm *</h3>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              style={{ fontSize: 12.5, padding: '6px 12px', height: 'auto' }}
+              onClick={() =>
+                setForm({
+                  ...form,
+                  steps: [
+                    ...(form.steps || []),
+                    { description: '' },
+                  ],
+                })
+              }
+            >
+              + Thêm bước
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {form.steps?.map((step, i) => (
-              <div key={i} className="space-y-2">
+              <div key={i}>
                 <textarea
                   placeholder={`Bước ${i + 1}`}
                   value={step.description}
@@ -208,8 +258,9 @@ export function SubmitRecipePage() {
                     newSteps[i].description = e.target.value;
                     setForm({ ...form, steps: newSteps });
                   }}
-                  className="input-field"
+                  className="field"
                   rows={2}
+                  style={{ height: 'auto', paddingTop: 10, paddingBottom: 10, resize: 'vertical' }}
                   required
                 />
               </div>
@@ -220,13 +271,14 @@ export function SubmitRecipePage() {
         <button
           type="submit"
           disabled={loading}
-          className="btn-primary w-full disabled:opacity-50"
+          className="btn btn-primary"
+          style={{ width: '100%', height: 46, justifyContent: 'center' }}
         >
           {loading ? 'Đang gửi...' : 'Gửi công thức'}
         </button>
       </form>
 
-      <p className="text-center text-gray-600 text-sm mt-8">
+      <p className="muted" style={{ textAlign: 'center', fontSize: 13.5, marginTop: 22 }}>
         * Các trường bắt buộc. Công thức của bạn sẽ được xem xét bởi quản trị viên trước khi được xuất bản.
       </p>
     </div>
